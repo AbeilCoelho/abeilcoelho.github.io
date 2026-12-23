@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipelines de Dados e API para Viações | AuroraScrape</title>
+  <meta name="description" content="Receba tarifas e horários de ônibus padronizados por API REST, banco SQL, planilhas ou Power BI — sem trocar o sistema atual da sua viação." />
+  <link rel="canonical" href="https://aurorascrape.com/pt/pipelines-dados-api.html" />
+  <link rel="alternate" hreflang="en" href="https://aurorascrape.com/en/data-pipelines-api.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://aurorascrape.com/pt/pipelines-dados-api.html" />
+  <link rel="alternate" hreflang="x-default" href="https://aurorascrape.com/en/data-pipelines-api.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AuroraScrape" />
+  <meta property="og:title" content="Pipelines de Dados e API | AuroraScrape" />
+  <meta property="og:description" content="Bases prontas de inteligência rodoviária entregues direto no seu BI, banco de dados ou ferramenta de precificação." />
+  <meta property="og:url" content="https://aurorascrape.com/pt/pipelines-dados-api.html" />
+  <meta property="og:image" content="https://aurorascrape.com/assets/img/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://aurorascrape.com/pt/" },
+          { "@type": "ListItem", "position": 2, "name": "Soluções", "item": "https://aurorascrape.com/pt/solucoes.html" },
+          { "@type": "ListItem", "position": 3, "name": "Pipelines e API", "item": "https://aurorascrape.com/pt/pipelines-dados-api.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "A viação precisa de equipe própria de engenharia de dados?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Quem não tem time técnico pode começar na hora com painel web, planilhas prontas ou Power BI. Equipes de TI e dados podem integrar via API ou banco SQL quando preferirem." } },
+          { "@type": "Question", "name": "O que acontece quando o site de uma concorrente muda de layout?", "acceptedAnswer": { "@type": "Answer", "text": "Acompanhamos a saúde das coletas todos os dias e ajustamos os coletores sempre que algum site muda, evitando buracos no histórico da sua equipe." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link"><img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="28" height="28" /><span>AuroraScrape</span></a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="solucoes.html" aria-current="page">Soluções</a>
+        <a href="brasil.html">Brasil</a>
+        <a href="piloto.html">Piloto</a>
+        <a href="insights.html">Insights</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch"><a href="../en/data-pipelines-api.html" hreflang="en">EN</a><span class="lang-sep">|</span><a href="pipelines-dados-api.html" aria-current="true" hreflang="pt-BR">PT</a></div>
+        <a href="contato.html" class="btn btn-primary btn-sm header-cta">Agendar demonstração</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="solucoes.html">Soluções</a></li>
+      <li><a href="monitoramento-precos-concorrencia.html">Monitoramento de Preços</a></li>
+      <li><a href="inteligencia-mercado-alertas.html">Inteligência e Alertas</a></li>
+      <li><a href="pipelines-dados-api.html" aria-current="page">Pipelines e API</a></li>
+      <li><a href="brasil.html">Brasil</a></li>
+      <li><a href="piloto.html">Piloto de 30 dias</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+    <div class="mobile-drawer-footer"><a href="contato.html" class="btn btn-primary">Agendar demonstração</a></div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero-dark page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Trilha de navegação"><a href="index.html">Início</a><span>/</span><a href="solucoes.html">Soluções</a><span>/</span><span>Pipelines e API</span></nav>
+        <div class="hero-inner-single">
+          <span class="kicker">Serviço · Infraestrutura e integração</span>
+          <h1 class="display-xl">Dados gerenciados, entregues onde sua equipe já trabalha</h1>
+          <p class="lead">Em vez de perder tempo consertando scripts que quebram toda semana, receba bases limpas, pareadas e validadas por API, banco de dados, Power BI ou planilhas automatizadas.</p>
+          <div class="btn-row hero-actions">
+            <a href="contato.html" class="btn btn-primary">Agendar demonstração</a>
+            <a href="piloto.html" class="btn btn-secondary-dark">Piloto de 30 dias</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Formatos de entrega</span>
+          <h2 class="heading-lg">Integração simples com os sistemas da sua viação</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-index">01 · API</span>
+            <h3 class="heading-md">API REST e JSON</h3>
+            <p>Consultas filtradas por corredor, data, antecedência, viação e canal para alimentar modelos de precificação e sistemas internos.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">02 · Banco de dados</span>
+            <h3 class="heading-md">Carga em SQL / Storage</h3>
+            <p>Atualizações agendadas direto no banco ou em arquivos estruturados (PostgreSQL, Parquet, CSV) com chaves padronizadas.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">03 · Analytics</span>
+            <h3 class="heading-md">Modelos prontos para Power BI</h3>
+            <p>Tabelas fato e dimensão preparadas para diferença de tarifa, curvas D-menos e acompanhamento executivo.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">04 · Uso imediato</span>
+            <h3 class="heading-md">Planilhas automatizadas</h3>
+            <p>Envio diário em CSV/Excel para o comercial e os analistas ganharem velocidade sem depender da fila de TI.</p>
+          </article>
+        </div>
+
+        <div class="card-dark" style="margin-top:28px;">
+          <span class="kicker" style="margin-bottom:4px;">Estrutura ilustrativa</span>
+          <h3 class="heading-md" style="color:#fff;">Exemplo de registro padronizado</h3>
+          <pre class="code-block" style="margin-top:8px;">{
+  <span class="code-key">"coletado_em"</span>: <span class="code-str">"2026-12-22T09:15:00-03:00"</span>,
+  <span class="code-key">"corredor_id"</span>: <span class="code-str">"BR-SAO-RIO"</span>,
+  <span class="code-key">"data_viagem"</span>: <span class="code-str">"2026-12-29"</span>,
+  <span class="code-key">"horario_saida"</span>: <span class="code-str">"08:00"</span>,
+  <span class="code-key">"janela_antecedencia"</span>: <span class="code-str">"D-7"</span>,
+  <span class="code-key">"viacao_padronizada"</span>: <span class="code-str">"Viação A"</span>,
+  <span class="code-key">"classe_original"</span>: <span class="code-str">"Executivo"</span>,
+  <span class="code-key">"classe_padrao"</span>: <span class="code-str">"executivo"</span>,
+  <span class="code-key">"canal"</span>: <span class="code-str">"site_direto"</span>,
+  <span class="code-key">"tarifa"</span>: <span class="code-num">149.00</span>,
+  <span class="code-key">"moeda"</span>: <span class="code-str">"BRL"</span>,
+  <span class="code-key">"status_disponibilidade"</span>: <span class="code-str">"disponivel"</span>
+}</pre>
+          <p class="small-note" style="margin-top:8px;">Registro fictício apenas para ilustrar o formato de entrega.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="grid-2" style="gap:48px;">
+          <div>
+            <span class="kicker">Governança e operação</span>
+            <h2 class="heading-lg">Confiabilidade e coleta responsável</h2>
+            <ul class="clean-list" style="margin-top:18px;">
+              <li>Somente dados públicos de mercado — nenhum dado pessoal de passageiro</li>
+              <li>Coleta com limite de requisições e respeito às plataformas</li>
+              <li>Checagem automática contra duplicidades e tarifas fora do padrão</li>
+              <li>Manutenção contínua sempre que um site concorrente muda de layout</li>
+              <li>Alinhado aos princípios da LGPD (Brasil) e PIPEDA (Canadá)</li>
+            </ul>
+          </div>
+          <div>
+            <span class="kicker">Dúvidas frequentes</span>
+            <h2 class="heading-lg" style="margin-bottom:16px;">Perguntas sobre integração</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pt-api-1">
+                  <span>Precisamos de equipe interna de engenharia?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="pt-api-1" class="faq-panel" hidden>Não. Sua viação pode começar com painel web, planilha ou Power BI e conectar via API ou banco quando fizer sentido.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pt-api-2">
+                  <span>E quando um site concorrente muda o visual?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="pt-api-2" class="faq-panel" hidden>Monitoramos o volume e a qualidade das coletas continuamente e ajustamos os coletores para não deixar buracos no histórico da equipe.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 class="heading-lg" style="color:#fff;">Precisa de coleta dedicada ou API para a sua plataforma?</h2>
+          <p class="lead">Conte quais fontes, frequência e formato de entrega sua operação precisa.</p>
+        </div>
+        <div class="btn-row">
+          <a href="contato.html" class="btn btn-primary">Agendar demonstração</a>
+          <a href="piloto.html" class="btn btn-secondary-dark">Solicitar proposta</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="brand-link"><img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="26" height="26" /><span>AuroraScrape</span></a><p>Camada independente de inteligência de mercado para viações no Brasil e no Canadá.</p></div>
+        <div class="footer-col"><h4>Soluções</h4><ul><li><a href="solucoes.html">Todas as Soluções</a></li><li><a href="monitoramento-precos-concorrencia.html">Monitoramento de Preços</a></li><li><a href="inteligencia-mercado-alertas.html">Inteligência e Alertas</a></li><li><a href="pipelines-dados-api.html">Pipelines e API</a></li></ul></div>
+        <div class="footer-col"><h4>Empresa</h4><ul><li><a href="brasil.html">Brasil</a></li><li><a href="piloto.html">Piloto de 30 dias</a></li><li><a href="insights.html">Insights</a></li><li><a href="sobre.html">Sobre</a></li></ul></div>
+        <div class="footer-col"><h4>Contato e Idioma</h4><ul><li><a href="contato.html">Agendar demonstração</a></li><li><a href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp (Brasil)</a></li><li><a href="../en/data-pipelines-api.html" hreflang="en">English (Canada)</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 AuroraScrape. Todos os direitos reservados.</span><div class="footer-legal"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

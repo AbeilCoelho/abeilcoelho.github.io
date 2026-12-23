@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found · Página não encontrada | AuroraScrape</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #07111f;
+      color: #f0f5fa;
+    }
+    .box {
+      max-width: 580px;
+      width: 100%;
+      background: #0c192c;
+      border: 1px solid rgba(160, 190, 224, 0.22);
+      border-radius: 10px;
+      padding: 36px;
+    }
+    .code {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      color: #3ddc97;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 12px; font-size: 1.75rem; line-height: 1.2; color: #fff; }
+    p { margin: 0 0 22px; color: #b6c7dc; line-height: 1.55; font-size: 0.96rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    a {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .primary { background: #3ddc97; color: #07111f; }
+    .secondary { border: 1px solid rgba(160, 190, 224, 0.35); color: #f0f5fa; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="code">404</div>
+    <h1>Page not found / Página não encontrada</h1>
+    <p>
+      The requested address does not exist or has moved. Return to the English or Portuguese homepage to continue.<br /><br />
+      O endereço solicitado não existe ou foi movido. Retorne à página inicial em inglês ou português para continuar.
+    </p>
+    <div class="actions">
+      <a class="primary" href="en/index.html" id="err-en">English home</a>
+      <a class="secondary" href="pt/index.html" id="err-pt">Início em português</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var p = window.location.pathname || "";
+      var marker = p.search(/\/(en|pt)\//);
+      if (marker !== -1) {
+        var sub = p.slice(marker + 1);
+        var depth = sub.split("/").length - 1;
+        var prefix = depth > 0 ? new Array(depth + 1).join("../") : "";
+        var en = document.getElementById("err-en");
+        var pt = document.getElementById("err-pt");
+        if (en) en.setAttribute("href", prefix + "en/index.html");
+        if (pt) pt.setAttribute("href", prefix + "pt/index.html");
+      }
+    })();
+  </script>
+</body>
+</html>

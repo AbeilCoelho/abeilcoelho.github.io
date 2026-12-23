@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bus Competitor Fare Monitoring | AuroraScrape</title>
+  <meta name="description" content="Automated competitor fare monitoring for intercity bus companies. Track fares by route, date, departure time, service class, advance-purchase window, and channel." />
+  <link rel="canonical" href="https://aurorascrape.com/en/competitor-fare-monitoring.html" />
+  <link rel="alternate" hreflang="en" href="https://aurorascrape.com/en/competitor-fare-monitoring.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://aurorascrape.com/pt/monitoramento-precos-concorrencia.html" />
+  <link rel="alternate" hreflang="x-default" href="https://aurorascrape.com/en/competitor-fare-monitoring.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AuroraScrape" />
+  <meta property="og:title" content="Bus Competitor Fare Monitoring | AuroraScrape" />
+  <meta property="og:description" content="Track competitor prices across direct websites and OTAs by route, departure time, class, and advance-purchase window." />
+  <meta property="og:url" content="https://aurorascrape.com/en/competitor-fare-monitoring.html" />
+  <meta property="og:image" content="https://aurorascrape.com/assets/img/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aurorascrape.com/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://aurorascrape.com/en/solutions.html" },
+          { "@type": "ListItem", "position": 3, "name": "Competitor Fare Monitoring", "item": "https://aurorascrape.com/en/competitor-fare-monitoring.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "How do you compare different bus service classes?", "acceptedAnswer": { "@type": "Answer", "text": "We preserve each operator's raw class label and map it to a normalized tier (such as Standard, Express, Executive, Semi-sleeper, or Sleeper) so apples-to-apples fare benchmarks stay accurate." } },
+          { "@type": "Question", "name": "Can we monitor both direct websites and OTAs?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Comparing direct operator prices against OTA and marketplace listings helps uncover service fees, channel-only discounts, and parity gaps." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link"><img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="28" height="28" /><span>AuroraScrape</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="solutions.html" aria-current="page">Solutions</a>
+        <a href="canada.html">Canada</a>
+        <a href="pilot.html">Pilot</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch"><a href="competitor-fare-monitoring.html" aria-current="true" hreflang="en">EN</a><span class="lang-sep">|</span><a href="../pt/monitoramento-precos-concorrencia.html" hreflang="pt-BR">PT</a></div>
+        <a href="contact.html" class="btn btn-primary btn-sm header-cta">Book a demo</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="solutions.html">Solutions</a></li>
+      <li><a href="competitor-fare-monitoring.html" aria-current="page">Competitor Fare Monitoring</a></li>
+      <li><a href="market-intelligence-alerts.html">Market Intelligence &amp; Alerts</a></li>
+      <li><a href="data-pipelines-api.html">Data Pipelines &amp; API</a></li>
+      <li><a href="canada.html">Canada</a></li>
+      <li><a href="pilot.html">30-Day Pilot</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <div class="lang-switch"><a href="competitor-fare-monitoring.html" aria-current="true" hreflang="en">EN</a><span class="lang-sep">|</span><a href="../pt/monitoramento-precos-concorrencia.html" hreflang="pt-BR">PT-BR</a></div>
+      <a href="contact.html" class="btn btn-primary">Book a demo</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero-dark page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span><a href="solutions.html">Solutions</a><span>/</span><span>Competitor Fare Monitoring</span>
+        </nav>
+        <div class="hero-inner-single">
+          <span class="kicker">Service · Fare intelligence</span>
+          <h1 class="display-xl">Bus competitor fare monitoring without manual spreadsheets</h1>
+          <p class="lead">Track competitor ticket prices across every corridor, departure block, service class, advance-purchase window, and sales channel — normalized and stored as reliable price history.</p>
+          <div class="btn-row hero-actions">
+            <a href="contact.html" class="btn btn-primary">Book a demo</a>
+            <a href="index.html#sample-dashboard" class="btn btn-secondary-dark">See sample dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Use cases</span>
+          <h2 class="heading-lg">How pricing teams apply competitor fare data</h2>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="card-index">01</span>
+            <h3 class="heading-md">Peak &amp; holiday fare positioning</h3>
+            <p>Monitor how competitors adjust prices from D-30 down to D-0 on long weekends, school breaks, and high-demand Friday/Sunday departures.</p>
+          </div>
+          <div class="feature-item">
+            <span class="card-index">02</span>
+            <h3 class="heading-md">Advance-purchase curve comparison</h3>
+            <p>Compare base fares, step-ups, and last-minute discounting strategies across comparable service classes on the same origin-destination pair.</p>
+          </div>
+          <div class="feature-item">
+            <span class="card-index">03</span>
+            <h3 class="heading-md">Direct vs. OTA channel parity</h3>
+            <p>Detect when third-party marketplaces display lower promo fares or higher service fees than an operator's direct website.</p>
+          </div>
+          <div class="feature-item">
+            <span class="card-index">04</span>
+            <h3 class="heading-md">Class-by-class benchmarking</h3>
+            <p>Compare Standard vs. Express or Executive vs. Semi-sleeper tiers accurately instead of mixing incompatible product levels in one average.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="grid-2" style="gap:48px; align-items:start;">
+          <div>
+            <span class="kicker">Deliverables</span>
+            <h2 class="heading-lg">What is included in your feed</h2>
+            <ul class="clean-list" style="margin-top:18px;">
+              <li>Origin/destination corridor mapping across terminals and stops</li>
+              <li>Travel date, departure time, arrival time, and trip duration</li>
+              <li>Raw and normalized service class names</li>
+              <li>Base fare, visible fees/taxes (where published), and currency (CAD / BRL)</li>
+              <li>Sales channel label (direct operator site vs. OTA/marketplace)</li>
+              <li>Snapshot timestamp and delta versus prior capture</li>
+              <li>Historical table ready for dashboard, Power BI, spreadsheet, or API</li>
+            </ul>
+          </div>
+          <div>
+            <span class="kicker">FAQ</span>
+            <h2 class="heading-lg" style="margin-bottom:16px;">Monitoring questions</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cfm-1">
+                  <span>How do you compare different bus service classes?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="cfm-1" class="faq-panel" hidden>We preserve each operator's raw class label and map it to a normalized tier so apples-to-apples fare benchmarks remain reliable.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cfm-2">
+                  <span>Can we monitor both direct websites and OTAs?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="cfm-2" class="faq-panel" hidden>Yes. Tracking direct sites alongside marketplaces exposes fee differences, third-party promotions, and listing gaps.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cfm-3">
+                  <span>Do we need to change our existing ticketing platform?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="cfm-3" class="faq-panel" hidden>No. Your team stays on its current platform and uses AuroraScrape as the external market-intelligence input.</div>
+              </div>
+            </div>
+            <p class="small-note" style="margin-top:20px;">Related: <a href="market-intelligence-alerts.html" class="text-link">Market Intelligence &amp; Alerts</a> · <a href="data-pipelines-api.html" class="text-link">Data Pipelines &amp; API</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 class="heading-lg" style="color:#fff;">Request pricing for your corridor list</h2>
+          <p class="lead">Send your priority origin-destination pairs and target competitors to scope a 30-day pilot.</p>
+        </div>
+        <div class="btn-row">
+          <a href="contact.html" class="btn btn-primary">Book a demo</a>
+          <a href="pilot.html" class="btn btn-secondary-dark">Explore pilot</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="brand-link"><img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="26" height="26" /><span>AuroraScrape</span></a><p>Independent market-intelligence data layer for intercity bus operators in Canada and Brazil.</p></div>
+        <div class="footer-col"><h4>Solutions</h4><ul><li><a href="solutions.html">All Solutions</a></li><li><a href="competitor-fare-monitoring.html">Competitor Fare Monitoring</a></li><li><a href="market-intelligence-alerts.html">Market Intelligence &amp; Alerts</a></li><li><a href="data-pipelines-api.html">Data Pipelines &amp; API</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="canada.html">Canada</a></li><li><a href="pilot.html">30-Day Pilot</a></li><li><a href="insights.html">Insights</a></li><li><a href="about.html">About</a></li></ul></div>
+        <div class="footer-col"><h4>Contact &amp; Language</h4><ul><li><a href="contact.html">Book a demo</a></li><li><a href="mailto:contact@aurorascrape.com">contact@aurorascrape.com</a></li><li><a href="../pt/monitoramento-precos-concorrencia.html" hreflang="pt-BR">Português (Brasil)</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 AuroraScrape. All rights reserved.</span><div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

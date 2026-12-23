@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(160,190,224,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#07111f"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect x="72" y="72" width="44" height="44" rx="8" fill="#0c192c" stroke="#28405c"/>
+  <path d="M81 102L90 85L97 95L102 89L109 102" stroke="#3ddc97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="132" y="102" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">AuroraScrape</text>
+  <text x="72" y="248" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700">Market Intelligence Data Layer</text>
+  <text x="72" y="316" fill="#3ddc97" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="700">for Intercity Bus Operators</text>
+  <text x="72" y="388" fill="#b6c7dc" font-family="system-ui, -apple-system, sans-serif" font-size="26">Keep your platform. We bring the competitor fare, schedule, and</text>
+  <text x="72" y="424" fill="#b6c7dc" font-family="system-ui, -apple-system, sans-serif" font-size="26">availability data your pricing team is missing. Brazil &amp; Canada.</text>
+  <line x1="72" y1="504" x2="1128" y2="504" stroke="rgba(160,190,224,0.2)"/>
+  <text x="72" y="548" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="20">aurorascrape.com/en/  ·  aurorascrape.com/pt/</text>
+</svg>

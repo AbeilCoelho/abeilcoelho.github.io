@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none" role="img" aria-label="Schematic intercity bus corridor monitoring network across Brazil and Canada">
+  <rect width="640" height="280" rx="8" fill="#07111f"/>
+  <path d="M0 70H640M0 140H640M0 210H640M160 0V280M320 0V280M480 0V280" stroke="rgba(160,190,224,0.08)" stroke-width="1"/>
+  <!-- Canada Corridor Panel -->
+  <rect x="24" y="24" width="284" height="232" rx="6" fill="#0c192c" stroke="rgba(160,190,224,0.2)"/>
+  <text x="42" y="50" fill="#3ddc97" font-family="ui-monospace, monospace" font-size="11" font-weight="600">CANADA · CAD</text>
+  <path d="M62 118C110 88, 165 88, 214 114" stroke="#3ddc97" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M78 186C136 160, 196 168, 260 156" stroke="rgba(61,220,151,0.65)" stroke-width="2"/>
+  <circle cx="62" cy="118" r="5" fill="#3ddc97"/>
+  <circle cx="214" cy="114" r="5" fill="#f0f5fa"/>
+  <circle cx="78" cy="186" r="5" fill="#3ddc97"/>
+  <circle cx="260" cy="156" r="5" fill="#f0f5fa"/>
+  <text x="52" y="138" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Toronto</text>
+  <text x="192" y="136" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Montreal</text>
+  <text x="64" y="206" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Halifax</text>
+  <text x="234" y="176" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Moncton</text>
+  <text x="42" y="236" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="10">D-30 to D-0 · CAD fares · OTA parity</text>
+
+  <!-- Brazil Corridor Panel -->
+  <rect x="332" y="24" width="284" height="232" rx="6" fill="#0c192c" stroke="rgba(160,190,224,0.2)"/>
+  <text x="350" y="50" fill="#3ddc97" font-family="ui-monospace, monospace" font-size="11" font-weight="600">BRASIL · BRL</text>
+  <path d="M370 116C426 88, 490 92, 548 118" stroke="#3ddc97" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M388 184C448 158, 502 160, 566 146" stroke="rgba(61,220,151,0.65)" stroke-width="2"/>
+  <circle cx="370" cy="116" r="5" fill="#3ddc97"/>
+  <circle cx="548" cy="118" r="5" fill="#f0f5fa"/>
+  <circle cx="388" cy="184" r="5" fill="#3ddc97"/>
+  <circle cx="566" cy="146" r="5" fill="#f0f5fa"/>
+  <text x="354" y="138" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">São Paulo</text>
+  <text x="516" y="138" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Rio de Janeiro</text>
+  <text x="372" y="206" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Vitória</text>
+  <text x="512" y="168" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Belo Horizonte</text>
+  <text x="350" y="236" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="10">D-30 a D-0 · Tarifa BRL · Classes</text>
+</svg>

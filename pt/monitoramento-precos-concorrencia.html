@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoramento de Tarifas de Ônibus | AuroraScrape</title>
+  <meta name="description" content="Acompanhe os preços das passagens da concorrência por linha, data, horário, categoria de poltrona, antecedência de compra e canal — sem planilhas manuais." />
+  <link rel="canonical" href="https://aurorascrape.com/pt/monitoramento-precos-concorrencia.html" />
+  <link rel="alternate" hreflang="en" href="https://aurorascrape.com/en/competitor-fare-monitoring.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://aurorascrape.com/pt/monitoramento-precos-concorrencia.html" />
+  <link rel="alternate" hreflang="x-default" href="https://aurorascrape.com/en/competitor-fare-monitoring.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AuroraScrape" />
+  <meta property="og:title" content="Monitoramento de Tarifas da Concorrência | AuroraScrape" />
+  <meta property="og:description" content="Compare tarifas das viações concorrentes em sites diretos e OTAs, com histórico pronto por janela de compra." />
+  <meta property="og:url" content="https://aurorascrape.com/pt/monitoramento-precos-concorrencia.html" />
+  <meta property="og:image" content="https://aurorascrape.com/assets/img/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://aurorascrape.com/pt/" },
+          { "@type": "ListItem", "position": 2, "name": "Soluções", "item": "https://aurorascrape.com/pt/solucoes.html" },
+          { "@type": "ListItem", "position": 3, "name": "Monitoramento de Preços", "item": "https://aurorascrape.com/pt/monitoramento-precos-concorrencia.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Como vocês comparam categorias com nomes diferentes entre viações?", "acceptedAnswer": { "@type": "Answer", "text": "Mantemos o nome original exibido no site da viação e também enquadramos cada serviço em categorias equivalentes (Convencional, Executivo, Semileito, Leito, Leito-cama) para evitar comparações distorcidas." } },
+          { "@type": "Question", "name": "Vocês monitoram tanto o site direto das viações quanto as OTAs?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Colocar os dois canais lado a lado deixa claras as taxas de conveniência, os cupons, as promoções exclusivas e qualquer diferença de paridade." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link"><img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="28" height="28" /><span>AuroraScrape</span></a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="solucoes.html" aria-current="page">Soluções</a>
+        <a href="brasil.html">Brasil</a>
+        <a href="piloto.html">Piloto</a>
+        <a href="insights.html">Insights</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch"><a href="../en/competitor-fare-monitoring.html" hreflang="en">EN</a><span class="lang-sep">|</span><a href="monitoramento-precos-concorrencia.html" aria-current="true" hreflang="pt-BR">PT</a></div>
+        <a href="contato.html" class="btn btn-primary btn-sm header-cta">Agendar demonstração</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="solucoes.html">Soluções</a></li>
+      <li><a href="monitoramento-precos-concorrencia.html" aria-current="page">Monitoramento de Preços</a></li>
+      <li><a href="inteligencia-mercado-alertas.html">Inteligência e Alertas</a></li>
+      <li><a href="pipelines-dados-api.html">Pipelines e API</a></li>
+      <li><a href="brasil.html">Brasil</a></li>
+      <li><a href="piloto.html">Piloto de 30 dias</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+    <div class="mobile-drawer-footer"><a href="contato.html" class="btn btn-primary">Agendar demonstração</a></div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero-dark page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Trilha de navegação"><a href="index.html">Início</a><span>/</span><a href="solucoes.html">Soluções</a><span>/</span><span>Monitoramento de Preços</span></nav>
+        <div class="hero-inner-single">
+          <span class="kicker">Serviço · Inteligência tarifária</span>
+          <h1 class="display-xl">Monitoramento de preços da concorrência sem depender de planilha manual</h1>
+          <p class="lead">Acompanhe tarifas de passagens por trecho, data, horário de saída, categoria de serviço, antecedência de compra e canal — com histórico padronizado para apoiar sua precificação dinâmica.</p>
+          <div class="btn-row hero-actions">
+            <a href="contato.html" class="btn btn-primary">Agendar demonstração</a>
+            <a href="index.html#sample-dashboard" class="btn btn-secondary-dark">Ver painel de exemplo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Na rotina da viação</span>
+          <h2 class="heading-lg">Como as áreas comerciais e de pricing usam esses dados</h2>
+        </div>
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="card-index">01</span>
+            <h3 class="heading-md">Posicionamento em feriados e alta temporada</h3>
+            <p>Enxergue como as tarifas sobem ou caem de D-30 até D-0 em feriados prolongados, férias escolares e saídas disputadas de sexta e domingo.</p>
+          </div>
+          <div class="feature-item">
+            <span class="card-index">02</span>
+            <h3 class="heading-md">Curvas por janela de compra</h3>
+            <p>Compare tarifas de abertura, degraus de reajuste e promoções de última hora entre serviços equivalentes no mesmo corredor.</p>
+          </div>
+          <div class="feature-item">
+            <span class="card-index">03</span>
+            <h3 class="heading-md">Paridade entre site direto e OTAs</h3>
+            <p>Descubra na hora quando um marketplace aplica taxas diferentes ou cupons que tiram competitividade da sua venda direta.</p>
+          </div>
+          <div class="feature-item">
+            <span class="card-index">04</span>
+            <h3 class="heading-md">Comparação justa por categoria</h3>
+            <p>Separe Convencional, Executivo, Semileito e Leito corretamente, sem misturar classes diferentes na mesma média.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="grid-2" style="gap:48px;">
+          <div>
+            <span class="kicker">O que entregamos</span>
+            <h2 class="heading-lg">Campos padronizados em cada coleta</h2>
+            <ul class="clean-list" style="margin-top:18px;">
+              <li>Origem e destino alinhados entre rodoviárias e pontos de embarque</li>
+              <li>Data da viagem, horário de saída, chegada e duração</li>
+              <li>Nome original e categoria padronizada da poltrona</li>
+              <li>Tarifa exibida, taxas visíveis e moeda (BRL / CAD)</li>
+              <li>Canal de venda (site direto da viação ou OTA)</li>
+              <li>Data/hora da leitura e variação em relação à coleta anterior</li>
+              <li>Base histórica pronta para painel, Power BI, planilha ou API</li>
+            </ul>
+          </div>
+          <div>
+            <span class="kicker">Dúvidas frequentes</span>
+            <h2 class="heading-lg" style="margin-bottom:16px;">Perguntas sobre monitoramento</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pt-cfm-1">
+                  <span>Como vocês comparam categorias com nomes diferentes?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="pt-cfm-1" class="faq-panel" hidden>Guardamos o nome comercial original e também mapeamos para categorias equivalentes (Convencional, Executivo, Semileito, Leito, Leito-cama) para que sua equipe compare maçã com maçã.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pt-cfm-2">
+                  <span>Vocês monitoram sites diretos e OTAs?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="pt-cfm-2" class="faq-panel" hidden>Sim. Monitorar os dois canais revela taxas extras, promoções exclusivas e diferenças de paridade rapidamente.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pt-cfm-3">
+                  <span>Preciso trocar meu sistema atual?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="pt-cfm-3" class="faq-panel" hidden>Não. Sua viação segue operando a plataforma atual e recebe os dados de mercado da AuroraScrape em paralelo.</div>
+              </div>
+            </div>
+            <p class="small-note" style="margin-top:20px;">Veja também: <a href="inteligencia-mercado-alertas.html" class="text-link">Inteligência e Alertas</a> · <a href="pipelines-dados-api.html" class="text-link">Pipelines e API</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 class="heading-lg" style="color:#fff;">Peça uma proposta para suas linhas principais</h2>
+          <p class="lead">Mande a lista de trechos e concorrentes para desenharmos um piloto de 30 dias.</p>
+        </div>
+        <div class="btn-row">
+          <a href="contato.html" class="btn btn-primary">Agendar demonstração</a>
+          <a href="piloto.html" class="btn btn-secondary-dark">Ver piloto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="brand-link"><img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="26" height="26" /><span>AuroraScrape</span></a><p>Camada independente de inteligência de mercado para viações no Brasil e no Canadá.</p></div>
+        <div class="footer-col"><h4>Soluções</h4><ul><li><a href="solucoes.html">Todas as Soluções</a></li><li><a href="monitoramento-precos-concorrencia.html">Monitoramento de Preços</a></li><li><a href="inteligencia-mercado-alertas.html">Inteligência e Alertas</a></li><li><a href="pipelines-dados-api.html">Pipelines e API</a></li></ul></div>
+        <div class="footer-col"><h4>Empresa</h4><ul><li><a href="brasil.html">Brasil</a></li><li><a href="piloto.html">Piloto de 30 dias</a></li><li><a href="insights.html">Insights</a></li><li><a href="sobre.html">Sobre</a></li></ul></div>
+        <div class="footer-col"><h4>Contato e Idioma</h4><ul><li><a href="contato.html">Agendar demonstração</a></li><li><a href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp (Brasil)</a></li><li><a href="../en/competitor-fare-monitoring.html" hreflang="en">English (Canada)</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 AuroraScrape. Todos os direitos reservados.</span><div class="footer-legal"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuroraScrape — Bus Competitor Fare Monitoring &amp; Market Intelligence</title>
+  <meta name="description" content="Independent market-intelligence data layer for intercity bus operators in Canada and Brazil. Competitor fares, schedules, availability, alerts, and API delivery." />
+  <link rel="canonical" href="https://aurorascrape.com/en/" />
+  <link rel="alternate" hreflang="en" href="https://aurorascrape.com/en/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://aurorascrape.com/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://aurorascrape.com/en/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AuroraScrape" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:title" content="AuroraScrape — Keep your platform. We bring the market data." />
+  <meta property="og:description" content="Bus competitor fare monitoring, availability intelligence, alerts, and API delivery for intercity bus operators in Canada and Brazil." />
+  <meta property="og:url" content="https://aurorascrape.com/en/" />
+  <meta property="og:image" content="https://aurorascrape.com/assets/img/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AuroraScrape — Bus Market Intelligence Data Layer" />
+  <meta name="twitter:description" content="Competitor fares, schedules, availability, and price-history alerts for intercity bus revenue and pricing teams." />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <!--
+    ANALYTICS PLACEHOLDERS — uncomment and replace with real IDs before launching ads.
+    GA4: <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    GTM: GTM-XXXXXXX
+    Meta Pixel: YOUR_PIXEL_ID
+    LinkedIn Insight Tag: YOUR_PARTNER_ID
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "AuroraScrape",
+        "url": "https://aurorascrape.com/",
+        "logo": "https://aurorascrape.com/assets/img/logo-mark.svg",
+        "description": "Independent market-intelligence data layer for intercity bus operators in Brazil and Canada.",
+        "areaServed": ["CA", "BR"],
+        "email": "contact@aurorascrape.com"
+      },
+      {
+        "@type": "Service",
+        "name": "Intercity Bus Competitor Fare Monitoring & Market Intelligence",
+        "provider": { "@type": "Organization", "name": "AuroraScrape" },
+        "serviceType": "Bus revenue management data and competitor price tracking",
+        "areaServed": ["CA", "BR"],
+        "description": "Structured monitoring of competitor bus fares, schedules, service classes, availability, promotions, and sales-channel listings delivered via dashboard, alerts, API, spreadsheets, or Power BI."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do we need to replace our ticketing or pricing platform?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. AuroraScrape does not replace Praxio Luna, totalBUS, RJ Consultores, or any ticketing or service-management platform. We deliver the external market data your team uses inside those workflows." }
+          },
+          {
+            "@type": "Question",
+            "name": "How often are competitor fares updated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Collection frequency is configured by corridor priority and departure horizon—typically daily for long-window dates and multiple times per day for close-in departures." }
+          },
+          {
+            "@type": "Question",
+            "name": "In what formats do we receive the data?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Teams can consume data via web dashboard, daily or intraday alerts, REST API, database sync, structured spreadsheets, or Power BI-ready tables." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the 30-day pilot work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Choose your priority routes and competitors. We configure monitoring, alerts, and a dashboard so your pricing team can validate coverage and value before signing a long-term agreement." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="28" height="28" />
+        <span>AuroraScrape</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="solutions.html">Solutions</a>
+        <a href="canada.html">Canada</a>
+        <a href="pilot.html">Pilot</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Language switcher">
+          <a href="index.html" aria-current="true" hreflang="en">EN</a>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <a href="../pt/index.html" hreflang="pt-BR">PT</a>
+        </div>
+        <a href="contact.html" class="btn btn-primary btn-sm header-cta">Book a demo</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="solutions.html">Solutions</a></li>
+      <li><a href="competitor-fare-monitoring.html">Competitor Fare Monitoring</a></li>
+      <li><a href="market-intelligence-alerts.html">Market Intelligence &amp; Alerts</a></li>
+      <li><a href="data-pipelines-api.html">Data Pipelines &amp; API</a></li>
+      <li><a href="canada.html">Canada</a></li>
+      <li><a href="pilot.html">30-Day Pilot</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <div class="lang-switch">
+        <a href="index.html" aria-current="true" hreflang="en">EN</a>
+        <span class="lang-sep">|</span>
+        <a href="../pt/index.html" hreflang="pt-BR">PT-BR</a>
+      </div>
+      <a href="contact.html" class="btn btn-primary">Book a demo</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero-dark">
+      <div class="container">
+        <div class="hero-inner">
+          <div>
+            <span class="hero-kicker">Intercity bus market intelligence · Canada &amp; Brazil</span>
+            <h1>We provide the market data that drives pricing intelligence.</h1>
+            <p class="hero-antithesis">Not a scraping agency. Not a ticketing platform.</p>
+            <p class="lead">
+              Keep the reservation and pricing tools your team already relies on. AuroraScrape delivers the structured competitor fares, schedules, service classes, availability, and channel shifts missing from internal data — ready for revenue decisions.
+            </p>
+            <div class="btn-row hero-actions">
+              <a href="contact.html" class="btn btn-primary">Book a demo</a>
+              <a href="#sample-dashboard" class="btn btn-secondary-dark">See sample dashboard</a>
+            </div>
+            <div class="hero-compat-note">
+              <strong>Independent data layer</strong>
+              <span aria-hidden="true">·</span>
+              <span>Feeds pricing teams alongside Praxio Luna, totalBUS, RJ Consultores, and Power BI.*</span>
+            </div>
+          </div>
+
+          <aside class="hero-terminal" aria-label="Illustrative pricing intelligence feed">
+            <div class="hero-terminal-bar">
+              <strong>Corridor intelligence feed</strong>
+              <span class="mono">Sample data · Illustrative</span>
+            </div>
+
+            <div class="hero-curve-block">
+              <div class="hero-curve-head">
+                <span>Advance-purchase fare positioning</span>
+                <em>D-30 → D-0</em>
+              </div>
+              <svg class="hero-curve-svg" viewBox="0 0 420 112" fill="none" role="img" aria-label="Illustrative advance-purchase fare curves comparing market median and competitor floor">
+                <line x1="0" y1="22" x2="420" y2="22" stroke="rgba(160,190,224,0.10)" stroke-width="1"/>
+                <line x1="0" y1="54" x2="420" y2="54" stroke="rgba(160,190,224,0.10)" stroke-width="1"/>
+                <line x1="0" y1="86" x2="420" y2="86" stroke="rgba(160,190,224,0.14)" stroke-width="1"/>
+                <!-- Subtle area under median curve -->
+                <path d="M 8 76 C 72 72, 130 62, 198 54 C 266 46, 338 30, 412 18 L 412 86 L 8 86 Z" fill="rgba(61,220,151,0.08)"/>
+                <!-- Market median -->
+                <path d="M 8 76 C 72 72, 130 62, 198 54 C 266 46, 338 30, 412 18" stroke="#3ddc97" stroke-width="2" stroke-linecap="round"/>
+                <!-- Competitor floor -->
+                <path d="M 8 81 C 78 78, 148 70, 210 68 C 272 66, 340 48, 412 38" stroke="#93b4d8" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/>
+                <!-- Drop highlight node at D-7 -->
+                <circle cx="246" cy="64" r="4" fill="#081424" stroke="#fbbf24" stroke-width="2"/>
+                <text x="246" y="102" text-anchor="middle" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="9.5">D-7</text>
+                <text x="16" y="102" text-anchor="start" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="9.5">D-30</text>
+                <text x="128" y="102" text-anchor="middle" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="9.5">D-14</text>
+                <text x="330" y="102" text-anchor="middle" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="9.5">D-3</text>
+                <text x="410" y="102" text-anchor="end" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="9.5">D-0</text>
+              </svg>
+              <div class="hero-curve-legend">
+                <span><i style="background:#3ddc97"></i>Market median</span>
+                <span><i style="background:#93b4d8"></i>Lowest competitor</span>
+                <span><i style="background:#fbbf24"></i>Price drop trigger</span>
+              </div>
+            </div>
+
+            <table class="hero-ledger" aria-label="Illustrative competitor fare deltas">
+              <thead>
+                <tr>
+                  <th scope="col">Corridor</th>
+                  <th scope="col" class="hero-ledger-meta-col">Window</th>
+                  <th scope="col" class="num">Fare</th>
+                  <th scope="col" class="num">Move</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="hero-ledger-route">Toronto → Montreal</span>
+                    <span class="hero-ledger-meta">07:00 · Standard · Direct</span>
+                  </td>
+                  <td class="hero-ledger-meta-col mono" style="color:var(--navy-text-muted); font-size:0.75rem;">D-7</td>
+                  <td class="num hero-ledger-price">CA$ 52.00</td>
+                  <td class="num hero-delta-down">-12%</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="hero-ledger-route">Halifax → Moncton</span>
+                    <span class="hero-ledger-meta">11:30 · Standard · Direct</span>
+                  </td>
+                  <td class="hero-ledger-meta-col mono" style="color:var(--navy-text-muted); font-size:0.75rem;">D-14</td>
+                  <td class="num hero-ledger-price">CA$ 54.00</td>
+                  <td class="num hero-delta-down">-10%</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="hero-ledger-route">São Paulo → Rio</span>
+                    <span class="hero-ledger-meta">08:00 · Executive · Direct</span>
+                  </td>
+                  <td class="hero-ledger-meta-col mono" style="color:var(--navy-text-muted); font-size:0.75rem;">D-7</td>
+                  <td class="num hero-ledger-price">R$ 149,00</td>
+                  <td class="num hero-delta-down">-12%</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="hero-ledger-route">Vitória → Belo Horizonte</span>
+                    <span class="hero-ledger-meta">21:30 · Sleeper · Low seats</span>
+                  </td>
+                  <td class="hero-ledger-meta-col mono" style="color:var(--navy-text-muted); font-size:0.75rem;">D-3</td>
+                  <td class="num hero-ledger-price">R$ 289,00</td>
+                  <td class="num hero-delta-up">+11%</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="hero-terminal-foot">
+              <span>Public market data · No passenger PII</span>
+              <span>Dashboard · Alerts · API · BI</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hero-strip">
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">01</span>
+            <strong>Competitor fare intelligence</strong>
+            <span>Normalized by corridor, date, departure block, class, window, and channel.</span>
+          </div>
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">02</span>
+            <strong>Availability &amp; supply signals</strong>
+            <span>Sold-out patterns, extra departures, route changes, and OTA promotions.</span>
+          </div>
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">03</span>
+            <strong>Threshold alerts &amp; history</strong>
+            <span>Daily or intraday digests anchored to longitudinal price curves.</span>
+          </div>
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">04</span>
+            <strong>Zero platform migration</strong>
+            <span>Delivered to your pricing team via dashboard, API, database, or Power BI.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Positioning Clarification -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Clear positioning</span>
+          <h2 class="heading-lg">An external data layer — not another platform to migrate to</h2>
+          <p class="lead">
+            Ticketing and service-management systems already handle inventory, sales, and pricing rules. They rarely tell you what competitors changed on public sites and marketplaces twenty minutes ago.
+          </p>
+        </div>
+        <div class="positioning-grid">
+          <div class="pos-col">
+            <h3 class="heading-md">What AuroraScrape provides</h3>
+            <ul class="clean-list">
+              <li>Structured competitor fares across direct operator websites and OTAs</li>
+              <li>Normalized schedules, service classes, and advance-purchase snapshots</li>
+              <li>Sold-out patterns, promotion detections, and channel-parity flags</li>
+              <li>Clean historical series for pricing, revenue-management, and commercial teams</li>
+              <li>Delivery through dashboards, alerts, spreadsheets, Power BI, or API</li>
+            </ul>
+          </div>
+          <div class="pos-col">
+            <h3 class="heading-md">What AuroraScrape does not replace</h3>
+            <ul class="clean-list">
+              <li>Not a ticketing, reservation, or e-commerce checkout system</li>
+              <li>Not a fleet, dispatch, or service-management platform</li>
+              <li>Does not replace Praxio Luna, totalBUS, RJ Consultores, or internal RM tools</li>
+              <li>Does not collect personal passenger data or private reservation records</li>
+              <li>Not a generic one-off web-scraping script shop without bus domain expertise</li>
+            </ul>
+          </div>
+        </div>
+        <div class="compat-strip" style="margin-top:28px;">
+          <span class="small-note" style="font-weight:600;">Workflow compatibility:</span>
+          <span class="compat-item">Praxio Luna</span>
+          <span class="compat-item">totalBUS</span>
+          <span class="compat-item">RJ Consultores Pricing</span>
+          <span class="compat-item">Power BI</span>
+          <span class="compat-item">Internal RM Tools</span>
+        </div>
+        <p class="small-note" style="margin-top:10px;">
+          Platform names shown to illustrate workflow compatibility. AuroraScrape is independent and is not affiliated with or endorsed by these vendors.
+        </p>
+      </div>
+    </section>
+
+    <!-- Centrepiece Interactive Data-Flow Diagram -->
+    <section id="architecture" class="section section-dark grid-bg">
+      <div class="container">
+        <div class="section-header-split">
+          <div class="section-header">
+            <span class="kicker">How the data layer works</span>
+            <h2 class="display-lg" style="color:#fff;">From raw public market listings to pricing-ready intelligence</h2>
+            <p class="lead">
+              Inspect any node to see how AuroraScrape turns fragmented competitor websites and marketplaces into clean signals for your pricing workflow.
+            </p>
+          </div>
+        </div>
+
+        <div class="diagram-shell" data-diagram>
+          <div class="diagram-toolbar">
+            <div class="mode-toggle" role="group" aria-label="Comparison mode">
+              <button type="button" class="mode-btn is-active" data-mode="aurora" aria-pressed="true">With AuroraScrape</button>
+              <button type="button" class="mode-btn" data-mode="manual" aria-pressed="false">Manual monitoring</button>
+            </div>
+            <span class="diagram-hint">
+              <span class="hint-desktop">Hover or click any node to highlight connections</span>
+              <span class="hint-mobile">Tap any item to see details</span>
+            </span>
+          </div>
+
+          <div class="diagram-canvas" data-diagram-canvas>
+            <svg class="diagram-svg" data-diagram-svg aria-hidden="true"></svg>
+
+            <!-- LEFT: Market Sources -->
+            <div class="diagram-col diagram-col-sources">
+              <div class="diagram-col-label"><span>Market Sources</span><span class="diagram-col-label-sub">Public inputs</span></div>
+              <button type="button" class="diag-node" data-node="src-sites">
+                <span class="diag-node-title">Competitor bus-company websites</span>
+                <span class="diag-node-sub">Direct fares, departure times, promos</span>
+              </button>
+              <button type="button" class="diag-node" data-node="src-otas">
+                <span class="diag-node-title">OTAs &amp; ticket marketplaces</span>
+                <span class="diag-node-sub">Listings, parity gaps, third-party fees</span>
+              </button>
+              <button type="button" class="diag-node" data-node="src-sched">
+                <span class="diag-node-title">Schedules &amp; service classes</span>
+                <span class="diag-node-sub">Trips, durations, class mix</span>
+              </button>
+              <button type="button" class="diag-node" data-node="src-fares">
+                <span class="diag-node-title">Fares by advance-purchase window</span>
+                <span class="diag-node-sub">Route / date / time / D-30 to D-0</span>
+              </button>
+              <button type="button" class="diag-node" data-node="src-avail">
+                <span class="diag-node-title">Availability, promos &amp; sold-out</span>
+                <span class="diag-node-sub">Low seats, sell-outs, discounts</span>
+              </button>
+            </div>
+
+            <div class="mobile-flow-connector" aria-hidden="true">
+              <span class="mobile-flow-line"></span>
+              <span data-mobile-label-aurora="Automated collection into AuroraScrape ↓" data-mobile-label-manual="Manual browser checks (no automation) ↓">Automated collection into AuroraScrape ↓</span>
+            </div>
+
+            <!-- CENTRE: AuroraScrape Hub -->
+            <div class="core-hub" data-core-hub>
+              <div class="core-hub-head">
+                <span class="core-hub-brand">
+                  <img src="../assets/img/logo-mark.svg" alt="" width="20" height="20" />
+                  <span>AuroraScrape</span>
+                </span>
+                <span class="core-hub-role" data-core-role>Data layer</span>
+              </div>
+              <div class="manual-banner">
+                <strong>Skipped — no automated data layer</strong>
+                Manual monitoring skips collection, normalization, price history, and alerts. Analysts check each site by hand.
+              </div>
+              <div class="core-flow">
+                <button type="button" class="core-step" data-node="core-crawl">
+                  <span class="core-step-num">01</span>
+                  <span>
+                    <span class="core-step-title">Crawlers &amp; Data Collection</span>
+                    <span class="core-step-sub">Scheduled, rate-limited public collection</span>
+                  </span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-clean">
+                  <span class="core-step-num">02</span>
+                  <span>
+                    <span class="core-step-title">Cleaning &amp; Normalization</span>
+                    <span class="core-step-sub">Currencies, classes, taxes, timestamps</span>
+                  </span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-match">
+                  <span class="core-step-num">03</span>
+                  <span>
+                    <span class="core-step-title">Route / Operator Matching</span>
+                    <span class="core-step-sub">Aligned corridors and comparable departures</span>
+                  </span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-hist">
+                  <span class="core-step-num">04</span>
+                  <span>
+                    <span class="core-step-title">Price History</span>
+                    <span class="core-step-sub">Longitudinal snapshots across windows</span>
+                  </span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-diff">
+                  <span class="core-step-num">05</span>
+                  <span>
+                    <span class="core-step-title">Change Detection</span>
+                    <span class="core-step-sub">Drops, hikes, new trips, sell-out flags</span>
+                  </span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-alert">
+                  <span class="core-step-num">06</span>
+                  <span>
+                    <span class="core-step-title">Alerts</span>
+                    <span class="core-step-sub">Daily or intraday threshold digests</span>
+                  </span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-deliv">
+                  <span class="core-step-num">07</span>
+                  <span>
+                    <span class="core-step-title">Dashboard / API Delivery</span>
+                    <span class="core-step-sub">Ready for pricing teams and BI</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mobile-flow-connector" aria-hidden="true">
+              <span class="mobile-flow-line"></span>
+              <span data-mobile-label-aurora="Pricing-ready data, alerts &amp; API ↓" data-mobile-label-manual="Slow copy-paste into spreadsheets ↓">Pricing-ready data, alerts &amp; API ↓</span>
+            </div>
+
+            <!-- RIGHT: Pricing & Decision Systems -->
+            <div class="diagram-col diagram-col-dest">
+              <div class="diagram-col-label"><span>Pricing &amp; Decision</span><span class="diagram-col-label-sub" data-dest-col-sub>Your existing stack</span></div>
+              <div class="manual-disconnected-label">Disconnected — no automated feed</div>
+              <button type="button" class="diag-node" data-node="dst-praxio">
+                <span class="diag-node-title">Praxio Luna</span>
+                <span class="diag-node-sub">External benchmarks for pricing rules*</span>
+              </button>
+              <button type="button" class="diag-node" data-node="dst-totalbus">
+                <span class="diag-node-title">totalBUS</span>
+                <span class="diag-node-sub">Workflow-compatible market feed*</span>
+              </button>
+              <button type="button" class="diag-node" data-node="dst-rj">
+                <span class="diag-node-title">RJ Consultores Pricing</span>
+                <span class="diag-node-sub">Competitive reference tables*</span>
+              </button>
+              <button type="button" class="diag-node" data-node="dst-rm">
+                <span class="diag-node-title">Revenue-management tools</span>
+                <span class="diag-node-sub">Curves, price index, demand signals</span>
+              </button>
+              <button type="button" class="diag-node" data-node="dst-bi">
+                <span class="diag-node-title">Power BI / BI dashboards</span>
+                <span class="diag-node-sub">Clean modeled corridor datasets</span>
+              </button>
+              <button type="button" class="diag-node" data-node="dst-teams">
+                <span class="diag-node-title">Pricing &amp; commercial teams</span>
+                <span class="diag-node-sub">Faster decisions, less manual lookup</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mode-summary" data-mode-summary></div>
+
+          <div class="node-inspector" aria-live="polite">
+            <div class="node-inspector-body">
+              <div class="node-inspector-label" data-inspector-role>Architecture overview</div>
+              <h4 data-inspector-title>Select any node to inspect how data flows</h4>
+              <p data-inspector-desc>AuroraScrape sits between external market sources and the ticketing, pricing, and BI systems your team already uses.</p>
+            </div>
+            <div class="node-inspector-actions">
+              <button type="button" class="node-reset-btn" data-inspector-reset hidden>Reset view</button>
+              <a href="data-pipelines-api.html" class="text-link">Explore delivery specs →</a>
+            </div>
+          </div>
+
+          <!-- Delivery format tabs -->
+          <div class="delivery-panel" data-tabs>
+            <div class="delivery-head">
+              <h3>Preview delivery formats</h3>
+              <div class="tab-bar" role="tablist" aria-label="Data delivery formats">
+                <button type="button" role="tab" class="tab-btn is-active" data-tab="dash" aria-selected="true">Dashboard</button>
+                <button type="button" role="tab" class="tab-btn" data-tab="alerts" aria-selected="false">Alerts</button>
+                <button type="button" role="tab" class="tab-btn" data-tab="api" aria-selected="false">API</button>
+                <button type="button" role="tab" class="tab-btn" data-tab="sheet" aria-selected="false">Spreadsheet</button>
+                <button type="button" role="tab" class="tab-btn" data-tab="bi" aria-selected="false">Power BI</button>
+              </div>
+            </div>
+            <div class="delivery-output">
+              <div class="delivery-pane" role="tabpanel" data-tab-panel="dash">
+                <div class="delivery-mini-grid">
+                  <div class="mini-stat"><span>Corridor price index (sample)</span><strong>0.94 vs median</strong></div>
+                  <div class="mini-stat"><span>Price moves last 24h (sample)</span><strong>14 updates</strong></div>
+                  <div class="mini-stat"><span>Sold-out departures (sample)</span><strong>3 peak trips</strong></div>
+                </div>
+                <p class="small-note" style="margin-top:12px;">Web views filtered by corridor, travel date, departure block, service class, operator, and advance-purchase horizon.</p>
+              </div>
+              <div class="delivery-pane" role="tabpanel" data-tab-panel="alerts" hidden>
+                <pre class="code-block">[HIGH]   Toronto → Montreal · Operator B · 07:00 Standard
+         Fare dropped from CA$ 59.00 → CA$ 52.00 (-11.9%) · D-7 window
+[MEDIUM] Halifax → Moncton  · Operator C · 14:45 Express
+         Availability switched to Low (5 seats left) · Friday departure
+[INFO]   Toronto → Montreal · Operator C · Direct vs OTA
+         Channel parity gap: CA$ 4.00 higher fee on third-party listing</pre>
+              </div>
+              <div class="delivery-pane" role="tabpanel" data-tab-panel="api" hidden>
+                <pre class="code-block">{
+  <span class="code-key">"corridor"</span>: <span class="code-str">"YYZ-YUL"</span>,
+  <span class="code-key">"departure_date"</span>: <span class="code-str">"2026-12-29"</span>,
+  <span class="code-key">"departure_time"</span>: <span class="code-str">"07:00"</span>,
+  <span class="code-key">"advance_window"</span>: <span class="code-str">"D-7"</span>,
+  <span class="code-key">"service_class"</span>: <span class="code-str">"Standard"</span>,
+  <span class="code-key">"operator"</span>: <span class="code-str">"Operator B"</span>,
+  <span class="code-key">"channel"</span>: <span class="code-str">"direct_web"</span>,
+  <span class="code-key">"fare_amount"</span>: <span class="code-num">52.00</span>,
+  <span class="code-key">"currency"</span>: <span class="code-str">"CAD"</span>,
+  <span class="code-key">"availability_status"</span>: <span class="code-str">"open"</span>,
+  <span class="code-key">"prev_fare_amount"</span>: <span class="code-num">59.00</span>
+}</pre>
+              </div>
+              <div class="delivery-pane" role="tabpanel" data-tab-panel="sheet" hidden>
+                <pre class="code-block">corridor,travel_date,dep_time,class,operator,channel,currency,fare,prev_fare,delta_pct,availability
+YYZ-YUL,2026-12-29,07:00,Standard,Operator B,direct_web,CAD,52.00,59.00,-11.9,Open (24)
+YHZ-YQM,2026-12-29,11:30,Standard,Operator B,direct_web,CAD,54.00,60.00,-10.0,Open (21)
+GRU-GIG,2026-12-29,08:00,Executive,Operator A,direct_web,BRL,149.00,169.00,-11.8,Open (18)</pre>
+              </div>
+              <div class="delivery-pane" role="tabpanel" data-tab-panel="bi" hidden>
+                <pre class="code-block">Star-schema tables delivered for Power BI / SQL refresh:
+- dim_corridor     (corridor_id, origin_city, dest_city, country, distance_km)
+- dim_operator     (operator_id, normalized_name, channel_type)
+- dim_service      (service_id, normalized_class, amenities_tier)
+- fact_fare_snap   (captured_at, travel_date, d_minus, fare, currency, avail_flag)</pre>
+              </div>
+            </div>
+          </div>
+          <p class="small-note" style="margin-top:14px;">* Platform names shown to illustrate workflow compatibility. Sample payloads above use illustrative data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Dashboard Demo -->
+    <section id="sample-dashboard" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Interactive preview · Sample data</span>
+          <h2 class="display-lg">See what your pricing team reviews each morning</h2>
+          <p class="lead">
+            Select a Brazilian or Canadian corridor below to inspect illustrative competitor fares, advance-purchase price curves, and automated alert cards.
+          </p>
+        </div>
+
+        <div class="demo-shell" data-demo>
+          <div class="demo-topbar">
+            <div class="route-selector" role="group" aria-label="Select sample bus corridor">
+              <button type="button" class="route-btn is-active" data-route="sp-rj" aria-pressed="true">São Paulo → Rio de Janeiro</button>
+              <button type="button" class="route-btn" data-route="vit-bh" aria-pressed="false">Vitória → Belo Horizonte</button>
+              <button type="button" class="route-btn" data-route="yhz-yqm" aria-pressed="false">Halifax → Moncton</button>
+              <button type="button" class="route-btn" data-route="yyz-yul" aria-pressed="false">Toronto → Montreal</button>
+            </div>
+            <span class="demo-disclaimer">Sample data · Illustrative only</span>
+          </div>
+
+          <div class="demo-meta-bar">
+            <span>Corridor: <strong data-meta-corridor>SAO → RIO</strong></span>
+            <span>Travel date: <strong data-meta-date>Fri, Jan 15, 2027</strong></span>
+            <span>Window: <strong data-meta-window>D-7</strong></span>
+            <span>Currency: <strong data-meta-currency>BRL</strong></span>
+            <span>Channels: <strong>Direct site + OTA</strong></span>
+            <span class="demo-meta-flag">Sample data — not live pricing</span>
+          </div>
+
+          <div class="demo-kpis">
+            <div class="kpi-box">
+              <span class="kpi-label">Lowest listed fare</span>
+              <span class="kpi-value" data-kpi-min>—</span>
+              <span class="kpi-sub">Current sample set</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Median corridor fare</span>
+              <span class="kpi-value" data-kpi-med>—</span>
+              <span class="kpi-sub">Across displayed classes</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Tracked departures</span>
+              <span class="kpi-value" data-kpi-dep>—</span>
+              <span class="kpi-sub">Daily corridor snapshot</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Active sample alerts</span>
+              <span class="kpi-value" data-kpi-alt>—</span>
+              <span class="kpi-sub">Price, sell-out &amp; parity</span>
+            </div>
+          </div>
+
+          <div class="demo-main-grid">
+            <div class="chart-panel">
+              <div class="panel-head">
+                <h3>Price history by advance-purchase window</h3>
+                <span>Hover or tap points · Click legend to toggle</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas data-price-canvas aria-label="Sample competitor fare history chart across D-30 to D-0 advance-purchase window with labelled price and day axes"></canvas>
+              </div>
+              <div class="chart-legend" data-chart-legend></div>
+            </div>
+
+            <div class="alerts-panel">
+              <div class="panel-head">
+                <h3>Recent alert triggers</h3>
+                <span>Sample feed</span>
+              </div>
+              <div class="alert-list" data-alerts-list></div>
+            </div>
+          </div>
+
+          <div class="demo-table-section">
+            <div class="panel-head demo-table-head">
+              <div>
+                <h3>Competitor fare snapshot</h3>
+                <span data-fare-count>6 of 6 departures · Sample data</span>
+              </div>
+              <div class="channel-filter" role="group" aria-label="Filter sample fares by sales channel">
+                <button type="button" class="channel-btn is-active" data-channel-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="channel-btn" data-channel-filter="site" aria-pressed="false">Direct site</button>
+                <button type="button" class="channel-btn" data-channel-filter="ota" aria-pressed="false">OTA</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Operator</th>
+                    <th scope="col">Dep.</th>
+                    <th scope="col">Class</th>
+                    <th scope="col">Channel</th>
+                    <th scope="col" class="num">Prev. fare</th>
+                    <th scope="col" class="num">Fare</th>
+                    <th scope="col" class="num">Change</th>
+                    <th scope="col">Availability</th>
+                    <th scope="col">Checked</th>
+                  </tr>
+                </thead>
+                <tbody data-fare-tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Time-saved calculator -->
+          <div class="calc-box" data-calc>
+            <div>
+              <h3 class="heading-md" style="color:#fff; margin-bottom:6px;">Estimate manual lookup hours saved</h3>
+              <p class="small-note" style="margin-bottom:18px;">
+                Illustrative estimate assuming ~4 minutes per manual route check across competitor sites, classes, and departure windows.
+              </p>
+              <div class="calc-controls">
+                <div class="calc-field">
+                  <label for="calc-routes">Routes monitored <output for="calc-routes" data-calc-routes-out>25</output></label>
+                  <input id="calc-routes" type="range" min="5" max="150" step="5" value="25" data-calc-routes />
+                </div>
+                <div class="calc-field">
+                  <label for="calc-checks">Checks per week <output for="calc-checks" data-calc-checks-out>7</output></label>
+                  <input id="calc-checks" type="range" min="1" max="21" step="1" value="7" data-calc-checks />
+                </div>
+              </div>
+            </div>
+            <div class="calc-result">
+              <span>Estimated manual analyst time</span>
+              <strong data-calc-hours>51 hrs/mo</strong>
+              <span><span data-calc-month class="mono">758</span> route checks / month (illustrative)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities Bento -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Core offer</span>
+          <h2 class="heading-lg">Built specifically for intercity bus revenue and pricing teams</h2>
+          <p class="lead">Generic scrapers break on terminal mappings, class equivalence, and dynamic dates. AuroraScrape models bus-corridor economics from day one.</p>
+        </div>
+
+        <div class="grid-bento">
+          <article class="card card-link span-7">
+            <span class="card-index">01 · Monitoring</span>
+            <h3 class="heading-md">Competitor Fare Monitoring</h3>
+            <p>Track competitor prices by route, travel date, departure time, service class, advance-purchase window, and sales channel — comparing direct websites alongside OTAs.</p>
+            <div class="card-foot"><a href="competitor-fare-monitoring.html" class="text-link">Explore fare monitoring →</a></div>
+          </article>
+          <article class="card card-link span-5">
+            <span class="card-index">02 · Signals</span>
+            <h3 class="heading-md">Market &amp; Availability Intelligence</h3>
+            <p>Detect schedule updates, sold-out patterns, new competitor routes, promotional campaigns, and marketplace listing changes before they shift demand.</p>
+            <div class="card-foot"><a href="market-intelligence-alerts.html" class="text-link">Explore alerts &amp; signals →</a></div>
+          </article>
+          <article class="card card-link span-5">
+            <span class="card-index">03 · Alerts</span>
+            <h3 class="heading-md">Alerts &amp; Dashboards</h3>
+            <p>Configure daily digests or intraday alerts when competitor fares cross your thresholds, plus clean dashboards built for morning pricing stand-ups.</p>
+            <div class="card-foot"><a href="market-intelligence-alerts.html" class="text-link">See alert triggers →</a></div>
+          </article>
+          <article class="card card-link span-7">
+            <span class="card-index">04 · Integration</span>
+            <h3 class="heading-md">Custom Data Pipelines &amp; API Delivery</h3>
+            <p>Receive normalized corridor data via REST API, database sync, structured CSV/Excel spreadsheets, or Power BI-ready models tailored to your team's existing tools.</p>
+            <div class="card-foot"><a href="data-pipelines-api.html" class="text-link">Explore pipelines &amp; API →</a></div>
+          </article>
+          <article class="card span-12">
+            <span class="card-index">05 · Analysis support</span>
+            <h3 class="heading-md">Revenue &amp; Pricing Analysis Support</h3>
+            <p class="measure">Beyond raw feeds, we help commercial teams structure demand curves, price-positioning indices, market-share signals, and route-level performance reviews grounded in bus-operator experience.</p>
+            <div class="card-foot"><a href="solutions.html" class="text-link">View all solutions →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof / Experience -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="proof-band">
+          <span class="kicker">Industry background &amp; proof</span>
+          <h2 class="heading-lg" style="color:#fff;">Built by someone who has sat inside a bus operator's pricing team</h2>
+          <p>
+            The founder worked inside a major Brazilian intercity bus operator on passenger and revenue forecasting, market share, pricing analysis, RPA, web scraping, SQL, Python, and Power BI dashboards. AuroraScrape has served a major Brazilian intercity bus operator and currently builds and maintains market-data crawlers for a Brazilian bus-ticket platform, capturing prices, services, routes, and related market data.
+          </p>
+          <div class="btn-row" style="margin-top:24px;">
+            <a href="about.html" class="btn btn-secondary-dark">Read our background</a>
+            <a href="canada.html" class="btn btn-primary">See Canada coverage</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilot & Objections FAQ -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="grid-2" style="align-items:start; gap:48px;">
+          <div>
+            <span class="kicker">Low-risk start</span>
+            <h2 class="heading-lg">Start with a 30-day route monitoring pilot</h2>
+            <p class="lead" style="margin-top:14px;">
+              Choose your most important routes and competitors. We set up monitoring, alerts, and a dashboard so your team can see the value before a long-term contract.
+            </p>
+            <ul class="clean-list" style="margin:22px 0 28px;">
+              <li>Scoped to the exact corridors and departure windows that matter</li>
+              <li>Daily or intraday snapshots across direct sites and OTAs</li>
+              <li>Responsible public data collection — zero personal passenger data</li>
+              <li>Pricing scoped by routes, sources, and frequency — request a proposal</li>
+            </ul>
+            <a href="pilot.html" class="btn btn-primary-light">Explore the 30-day pilot</a>
+          </div>
+
+          <div>
+            <span class="kicker">Common questions</span>
+            <h2 class="heading-lg" style="margin-bottom:18px;">Frequently asked questions</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
+                  <span>Do we need to replace our ticketing or pricing platform?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="faq-1" class="faq-panel" hidden>
+                  No. AuroraScrape sits alongside your existing systems. Teams keep Praxio Luna, totalBUS, RJ Consultores, or their current reservation stack and use our data layer to inform pricing decisions.
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
+                  <span>Which data sources can you monitor?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="faq-2" class="faq-panel" hidden>
+                  Public competitor bus-company websites, OTAs, and ticket marketplaces covering fares, schedules, service classes, availability signals, promotions, and route listings.
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
+                  <span>How frequently is data refreshed?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="faq-3" class="faq-panel" hidden>
+                  Update cadence matches your corridor priorities — for example daily snapshots for D-30/D-14 windows and intraday checks for close-in D-3 to D-0 departures.
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
+                  <span>How do you handle compliance and privacy?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="faq-4" class="faq-panel" hidden>
+                  We collect public market data responsibly with rate limits and respect for website terms. We do not collect personal passenger data, aligning with LGPD (Brazil) and PIPEDA (Canada) principles where applicable.
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
+                  <span>How is AuroraScrape priced?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="faq-5" class="faq-panel" hidden>
+                  We do not publish flat-rate plans because coverage varies by route count, competitor sources, refresh frequency, and delivery integration. Request pricing for your corridor list.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 class="display-lg" style="color:#fff;">See your top routes benchmarked in a live walkthrough</h2>
+          <p class="lead">Share a handful of corridors and we will prepare a short demo showing competitor fare structure, alerts, and delivery options.</p>
+        </div>
+        <div class="btn-row">
+          <a href="contact.html" class="btn btn-primary">Book a demo</a>
+          <a href="pilot.html" class="btn btn-secondary-dark">Request pricing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link">
+            <img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="26" height="26" />
+            <span>AuroraScrape</span>
+          </a>
+          <p>Independent market-intelligence data layer for intercity bus operators in Canada and Brazil. Public market data only — no personal passenger data.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="solutions.html">All Solutions</a></li>
+            <li><a href="competitor-fare-monitoring.html">Competitor Fare Monitoring</a></li>
+            <li><a href="market-intelligence-alerts.html">Market Intelligence &amp; Alerts</a></li>
+            <li><a href="data-pipelines-api.html">Data Pipelines &amp; API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="canada.html">Canada</a></li>
+            <li><a href="pilot.html">30-Day Pilot</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact &amp; Language</h4>
+          <ul>
+            <li><a href="contact.html">Book a demo</a></li>
+            <li><a href="mailto:contact@aurorascrape.com">contact@aurorascrape.com</a></li>
+            <li><a href="../pt/index.html" hreflang="pt-BR">Versão em Português (Brasil)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AuroraScrape. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Bus Data Pipelines &amp; API Delivery | AuroraScrape</title>
+  <meta name="description" content="Deliver normalized bus competitor fare and schedule data via REST API, database sync, spreadsheets, or Power BI without replacing your existing platform." />
+  <link rel="canonical" href="https://aurorascrape.com/en/data-pipelines-api.html" />
+  <link rel="alternate" hreflang="en" href="https://aurorascrape.com/en/data-pipelines-api.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://aurorascrape.com/pt/pipelines-dados-api.html" />
+  <link rel="alternate" hreflang="x-default" href="https://aurorascrape.com/en/data-pipelines-api.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AuroraScrape" />
+  <meta property="og:title" content="Custom Bus Data Pipelines &amp; API Delivery | AuroraScrape" />
+  <meta property="og:description" content="Clean, normalized intercity bus market data delivered to your BI, database, spreadsheet, or pricing workflow." />
+  <meta property="og:url" content="https://aurorascrape.com/en/data-pipelines-api.html" />
+  <meta property="og:image" content="https://aurorascrape.com/assets/img/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aurorascrape.com/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://aurorascrape.com/en/solutions.html" },
+          { "@type": "ListItem", "position": 3, "name": "Data Pipelines & API", "item": "https://aurorascrape.com/en/data-pipelines-api.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Do we need an internal data engineering team?", "acceptedAnswer": { "@type": "Answer", "text": "No. Teams with engineers can consume JSON APIs or database exports, while commercial teams without engineering bandwidth can start immediately with dashboards, scheduled spreadsheets, or Power BI files." } },
+          { "@type": "Question", "name": "How do you maintain crawler reliability when websites change?", "acceptedAnswer": { "@type": "Answer", "text": "AuroraScrape monitors schemas, empty responses, and layout shifts continuously, maintaining crawlers so your team receives clean, validated records instead of broken scripts." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link"><img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="28" height="28" /><span>AuroraScrape</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="solutions.html" aria-current="page">Solutions</a>
+        <a href="canada.html">Canada</a>
+        <a href="pilot.html">Pilot</a>
+        <a href="insights.html">Insights</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch"><a href="data-pipelines-api.html" aria-current="true" hreflang="en">EN</a><span class="lang-sep">|</span><a href="../pt/pipelines-dados-api.html" hreflang="pt-BR">PT</a></div>
+        <a href="contact.html" class="btn btn-primary btn-sm header-cta">Book a demo</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="solutions.html">Solutions</a></li>
+      <li><a href="competitor-fare-monitoring.html">Competitor Fare Monitoring</a></li>
+      <li><a href="market-intelligence-alerts.html">Market Intelligence &amp; Alerts</a></li>
+      <li><a href="data-pipelines-api.html" aria-current="page">Data Pipelines &amp; API</a></li>
+      <li><a href="canada.html">Canada</a></li>
+      <li><a href="pilot.html">30-Day Pilot</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <div class="lang-switch"><a href="data-pipelines-api.html" aria-current="true" hreflang="en">EN</a><span class="lang-sep">|</span><a href="../pt/pipelines-dados-api.html" hreflang="pt-BR">PT-BR</a></div>
+      <a href="contact.html" class="btn btn-primary">Book a demo</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero-dark page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span><a href="solutions.html">Solutions</a><span>/</span><span>Data Pipelines &amp; API</span>
+        </nav>
+        <div class="hero-inner-single">
+          <span class="kicker">Service · Infrastructure &amp; integration</span>
+          <h1 class="display-xl">Managed market-data pipelines delivered where your team works</h1>
+          <p class="lead">Instead of maintaining brittle internal scrapers, receive cleaned, matched, validated bus-market data via API, database sync, Power BI, or scheduled spreadsheets.</p>
+          <div class="btn-row hero-actions">
+            <a href="contact.html" class="btn btn-primary">Book a demo</a>
+            <a href="pilot.html" class="btn btn-secondary-dark">Start a 30-day pilot</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Delivery options</span>
+          <h2 class="heading-lg">Plug market data directly into your existing stack</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <span class="card-index">01 · API</span>
+            <h3 class="heading-md">REST API &amp; JSON feeds</h3>
+            <p>Query snapshots by corridor, date, advance-purchase window, operator, and channel to feed pricing models or internal applications.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">02 · Warehouse</span>
+            <h3 class="heading-md">Database sync</h3>
+            <p>Scheduled loads into SQL databases or cloud storage (PostgreSQL, Parquet, CSV drops) with consistent corridor and operator keys.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">03 · Analytics</span>
+            <h3 class="heading-md">Power BI-ready models</h3>
+            <p>Clean fact and dimension tables structured for corridor price gaps, D-minus curves, and executive commercial reporting.</p>
+          </article>
+          <article class="card">
+            <span class="card-index">04 · Direct team use</span>
+            <h3 class="heading-md">Structured spreadsheets</h3>
+            <p>Automated daily CSV/Excel deliveries for regional teams and analysts who want clean inputs without engineering setup.</p>
+          </article>
+        </div>
+
+        <div class="card-dark" style="margin-top:28px;">
+          <span class="kicker" style="margin-bottom:4px;">Illustrative schema</span>
+          <h3 class="heading-md" style="color:#fff;">Normalized fare snapshot record</h3>
+          <pre class="code-block" style="margin-top:8px;">{
+  <span class="code-key">"captured_at"</span>: <span class="code-str">"2026-12-22T09:15:00Z"</span>,
+  <span class="code-key">"corridor_id"</span>: <span class="code-str">"CA-YYZ-YUL"</span>,
+  <span class="code-key">"travel_date"</span>: <span class="code-str">"2026-12-29"</span>,
+  <span class="code-key">"departure_time"</span>: <span class="code-str">"07:00"</span>,
+  <span class="code-key">"advance_window"</span>: <span class="code-str">"D-7"</span>,
+  <span class="code-key">"operator_normalized"</span>: <span class="code-str">"Operator B"</span>,
+  <span class="code-key">"service_class_raw"</span>: <span class="code-str">"Standard"</span>,
+  <span class="code-key">"service_class_tier"</span>: <span class="code-str">"standard"</span>,
+  <span class="code-key">"channel"</span>: <span class="code-str">"direct_web"</span>,
+  <span class="code-key">"fare_amount"</span>: <span class="code-num">52.00</span>,
+  <span class="code-key">"currency"</span>: <span class="code-str">"CAD"</span>,
+  <span class="code-key">"availability_status"</span>: <span class="code-str">"open"</span>,
+  <span class="code-key">"seats_signal"</span>: <span class="code-num">24</span>
+}</pre>
+          <p class="small-note" style="margin-top:8px;">Sample record shown for format illustration only.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="grid-2" style="gap:48px;">
+          <div>
+            <span class="kicker">Responsible operations</span>
+            <h2 class="heading-lg">Reliability and compliance built in</h2>
+            <ul class="clean-list" style="margin-top:18px;">
+              <li>Public market data only — no personal passenger data collected</li>
+              <li>Rate-limited, respectful collection honoring website terms</li>
+              <li>Automated quality checks for missing prices, duplicates, and outliers</li>
+              <li>Ongoing crawler maintenance as competitor booking flows evolve</li>
+              <li>Aligned with PIPEDA (Canada) and LGPD (Brazil) principles where applicable</li>
+            </ul>
+          </div>
+          <div>
+            <span class="kicker">FAQ</span>
+            <h2 class="heading-lg" style="margin-bottom:16px;">Integration questions</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="api-1">
+                  <span>Do we need an internal data engineering team?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="api-1" class="faq-panel" hidden>No. Commercial teams can start with dashboards, spreadsheets, or Power BI files, while engineering teams can connect via REST API or database export.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="api-2">
+                  <span>How do you handle competitor website redesigns?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="api-2" class="faq-panel" hidden>We actively monitor output completeness and update crawlers as source layouts change, maintaining continuity for your pricing workflows.</div>
+              </div>
+            </div>
+            <p class="small-note" style="margin-top:20px;">Platform names shown to illustrate workflow compatibility. Related: <a href="solutions.html" class="text-link">All Solutions</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 class="heading-lg" style="color:#fff;">Need a custom crawler or feed for your marketplace?</h2>
+          <p class="lead">Tell us your target sources, update cadence, and preferred output format.</p>
+        </div>
+        <div class="btn-row">
+          <a href="contact.html" class="btn btn-primary">Book a demo</a>
+          <a href="pilot.html" class="btn btn-secondary-dark">Request pricing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="brand-link"><img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="26" height="26" /><span>AuroraScrape</span></a><p>Independent market-intelligence data layer for intercity bus operators in Canada and Brazil.</p></div>
+        <div class="footer-col"><h4>Solutions</h4><ul><li><a href="solutions.html">All Solutions</a></li><li><a href="competitor-fare-monitoring.html">Competitor Fare Monitoring</a></li><li><a href="market-intelligence-alerts.html">Market Intelligence &amp; Alerts</a></li><li><a href="data-pipelines-api.html">Data Pipelines &amp; API</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="canada.html">Canada</a></li><li><a href="pilot.html">30-Day Pilot</a></li><li><a href="insights.html">Insights</a></li><li><a href="about.html">About</a></li></ul></div>
+        <div class="footer-col"><h4>Contact &amp; Language</h4><ul><li><a href="contact.html">Book a demo</a></li><li><a href="mailto:contact@aurorascrape.com">contact@aurorascrape.com</a></li><li><a href="../pt/pipelines-dados-api.html" hreflang="pt-BR">Português (Brasil)</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 AuroraScrape. All rights reserved.</span><div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

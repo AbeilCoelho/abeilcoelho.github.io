@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" fill="none" role="img" aria-label="AuroraScrape data layer sitting between market sources and pricing platforms">
+  <rect width="640" height="220" rx="8" fill="#07111f"/>
+  <rect x="24" y="34" width="164" height="152" rx="6" fill="#0c192c" stroke="rgba(160,190,224,0.22)"/>
+  <text x="40" y="60" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="10">MARKET SOURCES</text>
+  <text x="40" y="90" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="12">Competitor websites</text>
+  <text x="40" y="114" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="12">OTAs &amp; marketplaces</text>
+  <text x="40" y="138" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="12">Schedules &amp; classes</text>
+  <text x="40" y="162" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="12">Availability &amp; promos</text>
+
+  <path d="M188 110H234" stroke="#3ddc97" stroke-width="2"/>
+  <polygon points="234,105 244,110 234,115" fill="#3ddc97"/>
+
+  <rect x="244" y="24" width="152" height="172" rx="6" fill="#091728" stroke="#3ddc97" stroke-width="1.5"/>
+  <text x="260" y="52" fill="#3ddc97" font-family="ui-monospace, monospace" font-size="10" font-weight="700">AURORASCRAPE</text>
+  <text x="260" y="82" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Collection</text>
+  <text x="260" y="106" fill="#b6c7dc" font-family="system-ui, sans-serif" font-size="12">Normalization</text>
+  <text x="260" y="130" fill="#b6c7dc" font-family="system-ui, sans-serif" font-size="12">Route matching</text>
+  <text x="260" y="154" fill="#b6c7dc" font-family="system-ui, sans-serif" font-size="12">Price history</text>
+  <text x="260" y="178" fill="#3ddc97" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Alerts &amp; API</text>
+
+  <path d="M396 110H442" stroke="#3ddc97" stroke-width="2"/>
+  <polygon points="442,105 452,110 442,115" fill="#3ddc97"/>
+
+  <rect x="452" y="34" width="164" height="152" rx="6" fill="#0c192c" stroke="rgba(160,190,224,0.22)"/>
+  <text x="468" y="60" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="10">DECISION SYSTEMS</text>
+  <text x="468" y="90" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="12">Ticketing platforms</text>
+  <text x="468" y="114" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="12">Pricing engines</text>
+  <text x="468" y="138" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="12">Power BI / BI tools</text>
+  <text x="468" y="162" fill="#e2edf8" font-family="system-ui, sans-serif" font-size="12">Commercial teams</text>
+</svg>

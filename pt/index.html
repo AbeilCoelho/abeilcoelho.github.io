@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuroraScrape — Inteligência de Preços para Viações Rodoviárias</title>
+  <meta name="description" content="Camada independente de inteligência de mercado para viações no Brasil e no Canadá. Acompanhe tarifas da concorrência, horários, poltronas e alertas sem trocar de sistema." />
+  <link rel="canonical" href="https://aurorascrape.com/pt/" />
+  <link rel="alternate" hreflang="en" href="https://aurorascrape.com/en/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://aurorascrape.com/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://aurorascrape.com/en/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AuroraScrape" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="AuroraScrape — Mantenha sua plataforma. Nós trazemos os dados de mercado." />
+  <meta property="og:description" content="Tarifas da concorrência, grade de horários, disponibilidade, alertas e API para o comercial e a precificação da sua viação." />
+  <meta property="og:url" content="https://aurorascrape.com/pt/" />
+  <meta property="og:image" content="https://aurorascrape.com/assets/img/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AuroraScrape — Inteligência de Mercado para Viações" />
+  <meta name="twitter:description" content="Monitoramento de tarifas da concorrência, horários, disponibilidade e alertas para precificação rodoviária." />
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <!--
+    PLACEHOLDERS DE ANALYTICS — descomente e insira os IDs reais antes de rodar campanhas.
+    GA4: <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    GTM: GTM-XXXXXXX
+    Meta Pixel: YOUR_PIXEL_ID
+    LinkedIn Insight Tag: YOUR_PARTNER_ID
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "AuroraScrape",
+        "url": "https://aurorascrape.com/",
+        "logo": "https://aurorascrape.com/assets/img/logo-mark.svg",
+        "description": "Camada independente de dados e inteligência de mercado para viações rodoviárias no Brasil e no Canadá.",
+        "areaServed": ["BR", "CA"],
+        "email": "contact@aurorascrape.com"
+      },
+      {
+        "@type": "Service",
+        "name": "Monitoramento de Tarifas Rodoviárias e Inteligência de Mercado",
+        "provider": { "@type": "Organization", "name": "AuroraScrape" },
+        "serviceType": "Inteligência de mercado e monitoramento da concorrência para viações rodoviárias",
+        "areaServed": ["BR", "CA"],
+        "description": "Coleta estruturada de tarifas, horários, categorias de serviço, disponibilidade de poltronas, promoções e preços em OTAs — entregue em painel, alertas, API, planilhas ou Power BI."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "A viação precisa trocar o sistema de vendas ou de gestão?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Não. A AuroraScrape não substitui Praxio Luna, totalBUS, RJ Consultores nem nenhum sistema de bilhetagem ou gestão de linhas. Entregamos os dados externos de mercado que ajudam sua equipe a precificar melhor dentro das ferramentas que já usa." }
+          },
+          {
+            "@type": "Question",
+            "name": "De quanto em quanto tempo os preços da concorrência são atualizados?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A frequência acompanha a importância da linha e a antecedência da viagem — normalmente uma vez por dia para prazos mais longos e várias vezes ao dia nas datas mais próximas do embarque." }
+          },
+          {
+            "@type": "Question",
+            "name": "Como a equipe recebe os dados no dia a dia?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Pelo formato que funcionar melhor para a sua operação: painel na web, alertas diários ou ao longo do dia, API REST, banco de dados, planilhas estruturadas ou base pronta para Power BI." }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona o piloto de 30 dias?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sua viação escolhe as linhas e concorrentes mais estratégicos. A gente coloca o monitoramento no ar, configura os alertas e entrega um painel para a equipe testar o valor na prática antes de qualquer contrato longo." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="28" height="28" />
+        <span>AuroraScrape</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="solucoes.html">Soluções</a>
+        <a href="brasil.html">Brasil</a>
+        <a href="piloto.html">Piloto</a>
+        <a href="insights.html">Insights</a>
+        <a href="sobre.html">Sobre</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Seletor de idioma">
+          <a href="../en/index.html" hreflang="en">EN</a>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <a href="index.html" aria-current="true" hreflang="pt-BR">PT</a>
+        </div>
+        <a href="contato.html" class="btn btn-primary btn-sm header-cta">Agendar demonstração</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" aria-current="page">Início</a></li>
+      <li><a href="solucoes.html">Soluções</a></li>
+      <li><a href="monitoramento-precos-concorrencia.html">Monitoramento de Preços</a></li>
+      <li><a href="inteligencia-mercado-alertas.html">Inteligência e Alertas</a></li>
+      <li><a href="pipelines-dados-api.html">Pipelines e API</a></li>
+      <li><a href="brasil.html">Brasil</a></li>
+      <li><a href="piloto.html">Piloto de 30 dias</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <div class="lang-switch">
+        <a href="../en/index.html" hreflang="en">EN</a>
+        <span class="lang-sep">|</span>
+        <a href="index.html" aria-current="true" hreflang="pt-BR">PT-BR</a>
+      </div>
+      <a href="contato.html" class="btn btn-primary">Agendar demonstração</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero-dark">
+      <div class="container">
+        <div class="hero-inner">
+          <div>
+            <span class="hero-kicker">Inteligência de mercado rodoviário · Brasil e Canadá</span>
+            <h1>Entregamos os dados de mercado que movem a precificação da sua viação.</h1>
+            <p class="hero-antithesis">Não somos agência de scraping. Não somos plataforma de venda de passagens.</p>
+            <p class="lead">
+              Mantenha sua plataforma. Nós trazemos os dados de mercado que faltam para sua equipe de precificação: tarifas da concorrência, grade de horários, categorias de serviço, poltronas disponíveis e preços por canal — organizados e prontos para decisão.
+            </p>
+            <div class="btn-row hero-actions">
+              <a href="contato.html" class="btn btn-primary">Agendar demonstração</a>
+              <a href="#sample-dashboard" class="btn btn-secondary-dark">Ver painel de exemplo</a>
+            </div>
+            <div class="hero-compat-note">
+              <strong>Camada independente de dados</strong>
+              <span aria-hidden="true">·</span>
+              <span>Apoia equipes que operam Praxio Luna, totalBUS, RJ Consultores e Power BI.*</span>
+            </div>
+          </div>
+
+          <aside class="hero-terminal" aria-label="Painel ilustrativo de inteligência de precificação">
+            <div class="hero-terminal-bar">
+              <strong>Acompanhamento de corredores</strong>
+              <span class="mono">Exemplo ilustrativo</span>
+            </div>
+
+            <div class="hero-curve-block">
+              <div class="hero-curve-head">
+                <span>Posicionamento por antecedência</span>
+                <em>D-30 → D-0</em>
+              </div>
+              <svg class="hero-curve-svg" viewBox="0 0 420 112" fill="none" role="img" aria-label="Curvas ilustrativas de tarifa por antecedência comparando mediana do mercado e menor preço concorrente">
+                <line x1="0" y1="22" x2="420" y2="22" stroke="rgba(160,190,224,0.10)" stroke-width="1"/>
+                <line x1="0" y1="54" x2="420" y2="54" stroke="rgba(160,190,224,0.10)" stroke-width="1"/>
+                <line x1="0" y1="86" x2="420" y2="86" stroke="rgba(160,190,224,0.14)" stroke-width="1"/>
+                <path d="M 8 76 C 72 72, 130 62, 198 54 C 266 46, 338 30, 412 18 L 412 86 L 8 86 Z" fill="rgba(61,220,151,0.08)"/>
+                <path d="M 8 76 C 72 72, 130 62, 198 54 C 266 46, 338 30, 412 18" stroke="#3ddc97" stroke-width="2" stroke-linecap="round"/>
+                <path d="M 8 81 C 78 78, 148 70, 210 68 C 272 66, 340 48, 412 38" stroke="#93b4d8" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/>
+                <circle cx="246" cy="64" r="4" fill="#081424" stroke="#fbbf24" stroke-width="2"/>
+                <text x="246" y="102" text-anchor="middle" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="9.5">D-7</text>
+                <text x="16" y="102" text-anchor="start" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="9.5">D-30</text>
+                <text x="128" y="102" text-anchor="middle" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="9.5">D-14</text>
+                <text x="330" y="102" text-anchor="middle" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="9.5">D-3</text>
+                <text x="410" y="102" text-anchor="end" fill="#8aa0bc" font-family="ui-monospace, monospace" font-size="9.5">D-0</text>
+              </svg>
+              <div class="hero-curve-legend">
+                <span><i style="background:#3ddc97"></i>Mediana de mercado</span>
+                <span><i style="background:#93b4d8"></i>Menor concorrente</span>
+                <span><i style="background:#fbbf24"></i>Alerta de queda</span>
+              </div>
+            </div>
+
+            <table class="hero-ledger" aria-label="Recorte ilustrativo de variações de tarifa">
+              <thead>
+                <tr>
+                  <th scope="col">Trecho</th>
+                  <th scope="col" class="hero-ledger-meta-col">Janela</th>
+                  <th scope="col" class="num">Tarifa</th>
+                  <th scope="col" class="num">Var.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="hero-ledger-route">São Paulo → Rio</span>
+                    <span class="hero-ledger-meta">08:00 · Executivo · Site direto</span>
+                  </td>
+                  <td class="hero-ledger-meta-col mono" style="color:var(--navy-text-muted); font-size:0.75rem;">D-7</td>
+                  <td class="num hero-ledger-price">R$ 149,00</td>
+                  <td class="num hero-delta-down">-12%</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="hero-ledger-route">Vitória → Belo Horizonte</span>
+                    <span class="hero-ledger-meta">21:30 · Leito · Últimas polt.</span>
+                  </td>
+                  <td class="hero-ledger-meta-col mono" style="color:var(--navy-text-muted); font-size:0.75rem;">D-3</td>
+                  <td class="num hero-ledger-price">R$ 289,00</td>
+                  <td class="num hero-delta-up">+11%</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="hero-ledger-route">Toronto → Montreal</span>
+                    <span class="hero-ledger-meta">07:00 · Padrão · Site direto</span>
+                  </td>
+                  <td class="hero-ledger-meta-col mono" style="color:var(--navy-text-muted); font-size:0.75rem;">D-7</td>
+                  <td class="num hero-ledger-price">CA$ 52.00</td>
+                  <td class="num hero-delta-down">-12%</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="hero-ledger-route">Halifax → Moncton</span>
+                    <span class="hero-ledger-meta">11:30 · Padrão · Site direto</span>
+                  </td>
+                  <td class="hero-ledger-meta-col mono" style="color:var(--navy-text-muted); font-size:0.75rem;">D-14</td>
+                  <td class="num hero-ledger-price">CA$ 54.00</td>
+                  <td class="num hero-delta-down">-10%</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="hero-terminal-foot">
+              <span>Dados públicos · Sem dados de passageiros</span>
+              <span>Painel · Alertas · API · BI</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hero-strip">
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">01</span>
+            <strong>Tarifas da concorrência</strong>
+            <span>Padronizadas por linha, data, horário, categoria, antecedência e canal.</span>
+          </div>
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">02</span>
+            <strong>Oferta e disponibilidade</strong>
+            <span>Carros esgotados, horários extras, novas linhas e promoções em OTAs.</span>
+          </div>
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">03</span>
+            <strong>Alertas e histórico</strong>
+            <span>Resumos diários ou ao longo do dia apoiados em séries históricas reais.</span>
+          </div>
+          <div class="hero-strip-item">
+            <span class="hero-strip-num">04</span>
+            <strong>Sem trocar de sistema</strong>
+            <span>Entregamos no painel, API, banco de dados, planilha ou Power BI.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Positioning -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Posicionamento claro</span>
+          <h2 class="heading-lg">Uma camada externa de dados — sem projeto de migração</h2>
+          <p class="lead">
+            Sistemas de bilhetagem e gestão de serviços já cuidam da sua grade, das vendas e das regras de preço. O que quase sempre falta é enxergar rápido o que a concorrência mexeu nos sites e marketplaces de passagens.
+          </p>
+        </div>
+        <div class="positioning-grid">
+          <div class="pos-col">
+            <h3 class="heading-md">O que a AuroraScrape entrega</h3>
+            <ul class="clean-list">
+              <li>Tarifas estruturadas da concorrência em sites diretos e OTAs</li>
+              <li>Grade de horários, categorias de serviço e janelas D-30 a D-0 padronizadas</li>
+              <li>Sinais de poucas poltronas, esgotamento, promoções e paridade entre canais</li>
+              <li>Histórico confiável para times de precificação, RM e comercial</li>
+              <li>Entrega em painel, alertas, planilha, Power BI ou API</li>
+            </ul>
+          </div>
+          <div class="pos-col">
+            <h3 class="heading-md">O que não substituímos</h3>
+            <ul class="clean-list">
+              <li>Não somos sistema de venda de passagens, bilhetagem ou reserva</li>
+              <li>Não somos ERP nem plataforma de gestão de frota ou linhas</li>
+              <li>Não substituímos Praxio Luna, totalBUS, RJ Consultores ou ferramentas de RM</li>
+              <li>Não coletamos dados pessoais de passageiros nem reservas privadas</li>
+              <li>Não somos agência genérica de scraping sem vivência em viação rodoviária</li>
+            </ul>
+          </div>
+        </div>
+        <div class="compat-strip" style="margin-top:28px;">
+          <span class="small-note" style="font-weight:600;">Compatibilidade de rotina:</span>
+          <span class="compat-item">Praxio Luna</span>
+          <span class="compat-item">totalBUS</span>
+          <span class="compat-item">RJ Consultores Pricing</span>
+          <span class="compat-item">Power BI</span>
+          <span class="compat-item">Ferramentas de RM</span>
+        </div>
+        <p class="small-note" style="margin-top:10px;">
+          Nomes de plataformas exibidos apenas para ilustrar compatibilidade de fluxo de trabalho. A AuroraScrape é independente e não possui vínculo ou endosso desses fornecedores.
+        </p>
+      </div>
+    </section>
+
+    <!-- Centrepiece Interactive Data-Flow Diagram -->
+    <section id="arquitetura" class="section section-dark grid-bg">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Como funciona na prática</span>
+          <h2 class="display-lg" style="color:#fff;">De sites espalhados a informação pronta para precificar</h2>
+          <p class="lead">
+            Clique em qualquer etapa abaixo para ver como a AuroraScrape transforma preços públicos de concorrentes e marketplaces em sinais limpos para a rotina do comercial e da precificação.
+          </p>
+        </div>
+
+        <div class="diagram-shell" data-diagram>
+          <div class="diagram-toolbar">
+            <div class="mode-toggle" role="group" aria-label="Modo de comparação">
+              <button type="button" class="mode-btn is-active" data-mode="aurora" aria-pressed="true">Com a AuroraScrape</button>
+              <button type="button" class="mode-btn" data-mode="manual" aria-pressed="false">Monitoramento manual</button>
+            </div>
+            <span class="diagram-hint">
+              <span class="hint-desktop">Passe o mouse ou clique em um bloco para destacar as conexões</span>
+              <span class="hint-mobile">Toque em qualquer item para ver detalhes</span>
+            </span>
+          </div>
+
+          <div class="diagram-canvas" data-diagram-canvas>
+            <svg class="diagram-svg" data-diagram-svg aria-hidden="true"></svg>
+
+            <div class="diagram-col diagram-col-sources">
+              <div class="diagram-col-label"><span>Fontes de Mercado</span><span class="diagram-col-label-sub">Dados públicos</span></div>
+              <button type="button" class="diag-node" data-node="src-sites">
+                <span class="diag-node-title">Sites de viações concorrentes</span>
+                <span class="diag-node-sub">Tarifas diretas, horários e promoções</span>
+              </button>
+              <button type="button" class="diag-node" data-node="src-otas">
+                <span class="diag-node-title">OTAs e marketplaces de passagens</span>
+                <span class="diag-node-sub">Preços, paridade e taxas de canal</span>
+              </button>
+              <button type="button" class="diag-node" data-node="src-sched">
+                <span class="diag-node-title">Grade de horários e categorias</span>
+                <span class="diag-node-sub">Partidas, duração e tipos de poltrona</span>
+              </button>
+              <button type="button" class="diag-node" data-node="src-fares">
+                <span class="diag-node-title">Tarifas por antecedência de compra</span>
+                <span class="diag-node-sub">Linha / data / horário / D-30 a D-0</span>
+              </button>
+              <button type="button" class="diag-node" data-node="src-avail">
+                <span class="diag-node-title">Poltronas, promos e esgotados</span>
+                <span class="diag-node-sub">Últimas vagas, lotação e descontos</span>
+              </button>
+            </div>
+
+            <div class="mobile-flow-connector" aria-hidden="true">
+              <span class="mobile-flow-line"></span>
+              <span data-mobile-label-aurora="Coleta automática para a AuroraScrape ↓" data-mobile-label-manual="Conferência manual no navegador (sem automação) ↓">Coleta automática para a AuroraScrape ↓</span>
+            </div>
+
+            <div class="core-hub" data-core-hub>
+              <div class="core-hub-head">
+                <span class="core-hub-brand">
+                  <img src="../assets/img/logo-mark.svg" alt="" width="20" height="20" />
+                  <span>AuroraScrape</span>
+                </span>
+                <span class="core-hub-role" data-core-role>Camada de dados</span>
+              </div>
+              <div class="manual-banner">
+                <strong>Ignorada — sem camada automatizada</strong>
+                O monitoramento manual pula coleta, padronização, histórico de preços e alertas. Os analistas conferem site por site na mão.
+              </div>
+              <div class="core-flow">
+                <button type="button" class="core-step" data-node="core-crawl">
+                  <span class="core-step-num">01</span>
+                  <span><span class="core-step-title">Crawlers e Coleta de Dados</span><span class="core-step-sub">Coleta pública agendada e controlada</span></span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-clean">
+                  <span class="core-step-num">02</span>
+                  <span><span class="core-step-title">Limpeza e Padronização</span><span class="core-step-sub">Moedas, categorias, taxas e datas</span></span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-match">
+                  <span class="core-step-num">03</span>
+                  <span><span class="core-step-title">Pareamento de Linhas e Viações</span><span class="core-step-sub">Trechos e horários comparáveis</span></span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-hist">
+                  <span class="core-step-num">04</span>
+                  <span><span class="core-step-title">Histórico de Preços</span><span class="core-step-sub">Séries temporais por antecedência</span></span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-diff">
+                  <span class="core-step-num">05</span>
+                  <span><span class="core-step-title">Detecção de Mudanças</span><span class="core-step-sub">Quedas, altas, extras e esgotados</span></span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-alert">
+                  <span class="core-step-num">06</span>
+                  <span><span class="core-step-title">Alertas</span><span class="core-step-sub">Resumo diário ou ao longo do dia</span></span>
+                </button>
+                <div class="core-arrow" aria-hidden="true">↓</div>
+                <button type="button" class="core-step" data-node="core-deliv">
+                  <span class="core-step-num">07</span>
+                  <span><span class="core-step-title">Painel e Entrega via API</span><span class="core-step-sub">Pronto para precificação e BI</span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mobile-flow-connector" aria-hidden="true">
+              <span class="mobile-flow-line"></span>
+              <span data-mobile-label-aurora="Dados prontos, alertas e API ↓" data-mobile-label-manual="Cópia lenta para planilhas soltas ↓">Dados prontos, alertas e API ↓</span>
+            </div>
+
+            <div class="diagram-col diagram-col-dest">
+              <div class="diagram-col-label"><span>Precificação e Decisão</span><span class="diagram-col-label-sub" data-dest-col-sub>Seus sistemas atuais</span></div>
+              <div class="manual-disconnected-label">Desconectados — sem feed automático</div>
+              <button type="button" class="diag-node" data-node="dst-praxio">
+                <span class="diag-node-title">Praxio Luna</span>
+                <span class="diag-node-sub">Referências para regras de preço*</span>
+              </button>
+              <button type="button" class="diag-node" data-node="dst-totalbus">
+                <span class="diag-node-title">totalBUS</span>
+                <span class="diag-node-sub">Apoio ao fluxo que você já usa*</span>
+              </button>
+              <button type="button" class="diag-node" data-node="dst-rj">
+                <span class="diag-node-title">RJ Consultores Pricing</span>
+                <span class="diag-node-sub">Bases comparativas de mercado*</span>
+              </button>
+              <button type="button" class="diag-node" data-node="dst-rm">
+                <span class="diag-node-title">Ferramentas de Revenue Management</span>
+                <span class="diag-node-sub">Curvas, índice de preço e demanda</span>
+              </button>
+              <button type="button" class="diag-node" data-node="dst-bi">
+                <span class="diag-node-title">Power BI e painéis internos</span>
+                <span class="diag-node-sub">Tabelas modeladas por corredor</span>
+              </button>
+              <button type="button" class="diag-node" data-node="dst-teams">
+                <span class="diag-node-title">Equipes de precificação e comercial</span>
+                <span class="diag-node-sub">Decisão rápida, menos planilha manual</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mode-summary" data-mode-summary></div>
+
+          <div class="node-inspector" aria-live="polite">
+            <div class="node-inspector-body">
+              <div class="node-inspector-label" data-inspector-role>Visão da arquitetura</div>
+              <h4 data-inspector-title>Selecione qualquer etapa para ver o fluxo de dados</h4>
+              <p data-inspector-desc>A AuroraScrape fica entre os sites externos de mercado e as plataformas de venda, precificação e BI que sua viação já utiliza.</p>
+            </div>
+            <div class="node-inspector-actions">
+              <button type="button" class="node-reset-btn" data-inspector-reset hidden>Limpar seleção</button>
+              <a href="pipelines-dados-api.html" class="text-link">Ver formatos de entrega →</a>
+            </div>
+          </div>
+
+          <div class="delivery-panel" data-tabs>
+            <div class="delivery-head">
+              <h3>Formatos de entrega</h3>
+              <div class="tab-bar" role="tablist" aria-label="Formatos de entrega">
+                <button type="button" role="tab" class="tab-btn is-active" data-tab="dash" aria-selected="true">Painel</button>
+                <button type="button" role="tab" class="tab-btn" data-tab="alerts" aria-selected="false">Alertas</button>
+                <button type="button" role="tab" class="tab-btn" data-tab="api" aria-selected="false">API</button>
+                <button type="button" role="tab" class="tab-btn" data-tab="sheet" aria-selected="false">Planilha</button>
+                <button type="button" role="tab" class="tab-btn" data-tab="bi" aria-selected="false">Power BI</button>
+              </div>
+            </div>
+            <div class="delivery-output">
+              <div class="delivery-pane" role="tabpanel" data-tab-panel="dash">
+                <div class="delivery-mini-grid">
+                  <div class="mini-stat"><span>Índice de preço da linha (exemplo)</span><strong>0,94 vs mediana</strong></div>
+                  <div class="mini-stat"><span>Mudanças nas últimas 24h (exemplo)</span><strong>14 alterações</strong></div>
+                  <div class="mini-stat"><span>Saídas esgotadas (exemplo)</span><strong>3 horários de pico</strong></div>
+                </div>
+                <p class="small-note" style="margin-top:12px;">Painéis com filtro por corredor, data da viagem, faixa horária, categoria, viação e antecedência de compra.</p>
+              </div>
+              <div class="delivery-pane" role="tabpanel" data-tab-panel="alerts" hidden>
+                <pre class="code-block">[ALTA]   São Paulo → Rio · Viação A · 08:00 Executivo
+         Tarifa caiu de R$ 169,00 → R$ 149,00 (-11,8%) · Janela D-7
+[MÉDIA]  Vitória → BH    · Viação A · 21:30 Leito
+         Últimas poltronas (3 disponíveis) · Saída de feriado
+[INFO]   São Paulo → Rio · Viação C · Site direto vs OTA
+         Diferença de canal: R$ 9,00 acima no marketplace</pre>
+              </div>
+              <div class="delivery-pane" role="tabpanel" data-tab-panel="api" hidden>
+                <pre class="code-block">{
+  <span class="code-key">"corredor"</span>: <span class="code-str">"SAO-RIO"</span>,
+  <span class="code-key">"data_viagem"</span>: <span class="code-str">"2026-12-29"</span>,
+  <span class="code-key">"horario_saida"</span>: <span class="code-str">"08:00"</span>,
+  <span class="code-key">"janela"</span>: <span class="code-str">"D-7"</span>,
+  <span class="code-key">"classe"</span>: <span class="code-str">"Executivo"</span>,
+  <span class="code-key">"viacao"</span>: <span class="code-str">"Viação A"</span>,
+  <span class="code-key">"canal"</span>: <span class="code-str">"site_direto"</span>,
+  <span class="code-key">"tarifa"</span>: <span class="code-num">149.00</span>,
+  <span class="code-key">"moeda"</span>: <span class="code-str">"BRL"</span>,
+  <span class="code-key">"disponibilidade"</span>: <span class="code-str">"disponivel"</span>,
+  <span class="code-key">"tarifa_anterior"</span>: <span class="code-num">169.00</span>
+}</pre>
+              </div>
+              <div class="delivery-pane" role="tabpanel" data-tab-panel="sheet" hidden>
+                <pre class="code-block">corredor,data,horario,classe,viacao,canal,moeda,tarifa,anterior,variacao_pct,status
+SAO-RIO,2026-12-29,08:00,Executivo,Viação A,site_direto,BRL,149.00,169.00,-11.8,Disponível (18)
+VIX-BHZ,2026-12-29,21:30,Leito,Viação A,site_direto,BRL,289.00,260.00,+11.2,Últimas (3)
+VIX-BHZ,2026-12-29,10:00,Executivo,Viação B,site_direto,BRL,149.00,164.00,-9.1,Disponível (19)</pre>
+              </div>
+              <div class="delivery-pane" role="tabpanel" data-tab-panel="bi" hidden>
+                <pre class="code-block">Modelo estrela pronto para atualização no Power BI / SQL:
+- dim_corredor     (corredor_id, origem, destino, uf_origem, uf_destino)
+- dim_viacao       (viacao_id, nome_padronizado, tipo_canal)
+- dim_servico      (servico_id, classe_padrao, categoria)
+- fato_tarifas     (coletado_em, data_viagem, d_menos, tarifa, moeda, flag_esgotado)</pre>
+              </div>
+            </div>
+          </div>
+          <p class="small-note" style="margin-top:14px;">* Nomes de plataformas exibidos apenas para ilustrar compatibilidade de fluxo de trabalho. Os números acima são ilustrativos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Dashboard Demo -->
+    <section id="sample-dashboard" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">Prévia interativa · Exemplo ilustrativo</span>
+          <h2 class="display-lg">O que sua equipe de precificação enxerga logo cedo</h2>
+          <p class="lead">
+            Escolha um corredor brasileiro ou canadense para navegar por tarifas fictícias da concorrência, evolução por antecedência de compra e alertas automáticos.
+          </p>
+        </div>
+
+        <div class="demo-shell" data-demo>
+          <div class="demo-topbar">
+            <div class="route-selector" role="group" aria-label="Selecionar corredor de exemplo">
+              <button type="button" class="route-btn is-active" data-route="sp-rj" aria-pressed="true">São Paulo → Rio de Janeiro</button>
+              <button type="button" class="route-btn" data-route="vit-bh" aria-pressed="false">Vitória → Belo Horizonte</button>
+              <button type="button" class="route-btn" data-route="yhz-yqm" aria-pressed="false">Halifax → Moncton</button>
+              <button type="button" class="route-btn" data-route="yyz-yul" aria-pressed="false">Toronto → Montreal</button>
+            </div>
+            <span class="demo-disclaimer">Dados de exemplo · Ilustrativo</span>
+          </div>
+
+          <div class="demo-meta-bar">
+            <span>Corredor: <strong data-meta-corridor>SAO → RIO</strong></span>
+            <span>Data da viagem: <strong data-meta-date>Sex, 15 jan 2027</strong></span>
+            <span>Janela: <strong data-meta-window>D-7</strong></span>
+            <span>Moeda: <strong data-meta-currency>BRL</strong></span>
+            <span>Canais: <strong>Site direto + OTA</strong></span>
+            <span class="demo-meta-flag">Dados de exemplo — não são tarifas reais</span>
+          </div>
+
+          <div class="demo-kpis">
+            <div class="kpi-box">
+              <span class="kpi-label">Menor tarifa no ar</span>
+              <span class="kpi-value" data-kpi-min>—</span>
+              <span class="kpi-sub">Recorte de exemplo</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Tarifa mediana</span>
+              <span class="kpi-value" data-kpi-med>—</span>
+              <span class="kpi-sub">Entre as categorias do trecho</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Saídas monitoradas</span>
+              <span class="kpi-value" data-kpi-dep>—</span>
+              <span class="kpi-sub">Coleta diária</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Alertas ativos</span>
+              <span class="kpi-value" data-kpi-alt>—</span>
+              <span class="kpi-sub">Preço, lotação e canal</span>
+            </div>
+          </div>
+
+          <div class="demo-main-grid">
+            <div class="chart-panel">
+              <div class="panel-head">
+                <h3>Evolução das tarifas por antecedência</h3>
+                <span>Passe o mouse ou toque · Clique na legenda para filtrar</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas data-price-canvas aria-label="Gráfico ilustrativo da evolução de tarifas de D-30 até D-0 com eixos rotulados de tarifa e antecedência"></canvas>
+              </div>
+              <div class="chart-legend" data-chart-legend></div>
+            </div>
+
+            <div class="alerts-panel">
+              <div class="panel-head">
+                <h3>Alertas recentes</h3>
+                <span>Dados de exemplo</span>
+              </div>
+              <div class="alert-list" data-alerts-list></div>
+            </div>
+          </div>
+
+          <div class="demo-table-section">
+            <div class="panel-head demo-table-head">
+              <div>
+                <h3>Tabela de tarifas da concorrência</h3>
+                <span data-fare-count>6 de 6 saídas · Dados de exemplo</span>
+              </div>
+              <div class="channel-filter" role="group" aria-label="Filtrar tarifas de exemplo por canal de venda">
+                <button type="button" class="channel-btn is-active" data-channel-filter="all" aria-pressed="true">Todos</button>
+                <button type="button" class="channel-btn" data-channel-filter="site" aria-pressed="false">Site direto</button>
+                <button type="button" class="channel-btn" data-channel-filter="ota" aria-pressed="false">OTA</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Viação</th>
+                    <th scope="col">Saída</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Canal</th>
+                    <th scope="col" class="num">Anterior</th>
+                    <th scope="col" class="num">Tarifa</th>
+                    <th scope="col" class="num">Variação</th>
+                    <th scope="col">Poltronas</th>
+                    <th scope="col">Atualizado</th>
+                  </tr>
+                </thead>
+                <tbody data-fare-tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="calc-box" data-calc>
+            <div>
+              <h3 class="heading-md" style="color:#fff; margin-bottom:6px;">Estime quanto tempo manual sua equipe gasta hoje</h3>
+              <p class="small-note" style="margin-bottom:18px;">
+                Cálculo ilustrativo considerando cerca de 4 minutos para consultar cada trecho manualmente entre sites concorrentes, horários e categorias.
+              </p>
+              <div class="calc-controls">
+                <div class="calc-field">
+                  <label for="calc-routes">Linhas monitoradas <output for="calc-routes" data-calc-routes-out>25</output></label>
+                  <input id="calc-routes" type="range" min="5" max="150" step="5" value="25" data-calc-routes />
+                </div>
+                <div class="calc-field">
+                  <label for="calc-checks">Consultas por semana <output for="calc-checks" data-calc-checks-out>7</output></label>
+                  <input id="calc-checks" type="range" min="1" max="21" step="1" value="7" data-calc-checks />
+                </div>
+              </div>
+            </div>
+            <div class="calc-result">
+              <span>Tempo manual estimado por mês</span>
+              <strong data-calc-hours>51 h/mês</strong>
+              <span><span data-calc-month class="mono">758</span> consultas de trecho / mês (estimativa)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">O que fazemos</span>
+          <h2 class="heading-lg">Feito para a rotina comercial e de precificação das viações</h2>
+          <p class="lead">Robôs genéricos falham em nomes de rodoviárias, equivalência entre categorias e datas dinâmicas. Nossa coleta foi moldada para o dia a dia do transporte rodoviário.</p>
+        </div>
+
+        <div class="grid-bento">
+          <article class="card card-link span-7">
+            <span class="card-index">01 · Monitoramento</span>
+            <h3 class="heading-md">Monitoramento de Preços da Concorrência</h3>
+            <p>Acompanhe tarifas por linha, data, horário de saída, categoria de serviço, antecedência de compra e canal — comparando sites diretos das viações e OTAs.</p>
+            <div class="card-foot"><a href="monitoramento-precos-concorrencia.html" class="text-link">Ver detalhes de monitoramento →</a></div>
+          </article>
+          <article class="card card-link span-5">
+            <span class="card-index">02 · Sinais</span>
+            <h3 class="heading-md">Inteligência de Mercado e Disponibilidade</h3>
+            <p>Perceba mudanças de grade, carros esgotando rápido, novas linhas, promoções e preços em marketplaces antes de perder ocupação.</p>
+            <div class="card-foot"><a href="inteligencia-mercado-alertas.html" class="text-link">Ver alertas e sinais →</a></div>
+          </article>
+          <article class="card card-link span-5">
+            <span class="card-index">03 · Alertas</span>
+            <h3 class="heading-md">Alertas e Painéis</h3>
+            <p>Avisos diários ou ao longo do dia quando concorrentes baixam preço ou fecham horários, com painéis prontos para a reunião comercial da manhã.</p>
+            <div class="card-foot"><a href="inteligencia-mercado-alertas.html" class="text-link">Conhecer alertas →</a></div>
+          </article>
+          <article class="card card-link span-7">
+            <span class="card-index">04 · Integração</span>
+            <h3 class="heading-md">Pipelines Sob Medida e Entrega via API</h3>
+            <p>Receba bases limpas e padronizadas por API, banco de dados, planilha ou Power BI — plugadas direto no que sua operação já utiliza.</p>
+            <div class="card-foot"><a href="pipelines-dados-api.html" class="text-link">Ver pipelines e API →</a></div>
+          </article>
+          <article class="card span-12">
+            <span class="card-index">05 · Apoio analítico</span>
+            <h3 class="heading-md">Apoio à Análise de Receita e Precificação</h3>
+            <p class="measure">Suporte estruturado para leitura de curvas de compra, posicionamento tarifário, sinais de participação de mercado e resultado por linha.</p>
+            <div class="card-foot"><a href="solucoes.html" class="text-link">Ver todas as soluções →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="proof-band">
+          <span class="kicker">Vivência real no setor</span>
+          <h2 class="heading-lg" style="color:#fff;">Construído por quem já viveu a rotina de precificação de uma grande viação</h2>
+          <p>
+            O fundador atuou dentro de uma grande viação brasileira com previsão de passageiros e receita, participação de mercado, análise de precificação, RPA, web scraping, SQL, Python e dashboards em Power BI. A AuroraScrape já atendeu uma grande viação brasileira e hoje desenvolve e mantém crawlers de dados de mercado para uma plataforma brasileira de passagens de ônibus, capturando preços, serviços, rotas e dados de mercado relacionados.
+          </p>
+          <div class="btn-row" style="margin-top:24px;">
+            <a href="sobre.html" class="btn btn-secondary-dark">Conhecer nossa história</a>
+            <a href="brasil.html" class="btn btn-primary">Ver atuação no Brasil</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilot & FAQ -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="grid-2" style="align-items:start; gap:48px;">
+          <div>
+            <span class="kicker">Comece sem risco</span>
+            <h2 class="heading-lg">Piloto de 30 dias nas suas linhas principais</h2>
+            <p class="lead" style="margin-top:14px;">
+              Escolha os trechos e concorrentes que mais pesam no seu faturamento. Colocamos no ar o monitoramento, os alertas e um painel para sua equipe avaliar o retorno na prática antes de um contrato longo.
+            </p>
+            <ul class="clean-list" style="margin:22px 0 28px;">
+              <li>Escopo focado nas linhas e horários que mais mexem na receita</li>
+              <li>Coletas diárias ou várias vezes ao dia em sites diretos e OTAs</li>
+              <li>Apenas dados públicos de mercado — nenhum dado pessoal de passageiro</li>
+              <li>Sem tabela fixa: solicite proposta sob medida para a sua malha</li>
+            </ul>
+            <a href="piloto.html" class="btn btn-primary-light">Como funciona o piloto de 30 dias</a>
+          </div>
+
+          <div>
+            <span class="kicker">Dúvidas frequentes</span>
+            <h2 class="heading-lg" style="margin-bottom:18px;">Perguntas e respostas</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pt-faq-1">
+                  <span>A viação precisa trocar o sistema de vendas ou gestão?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="pt-faq-1" class="faq-panel" hidden>Não. Sua viação continua com Praxio Luna, totalBUS, RJ Consultores ou o sistema atual. A AuroraScrape entra apenas como camada externa de dados de mercado.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pt-faq-2">
+                  <span>Quais canais e fontes são monitorados?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="pt-faq-2" class="faq-panel" hidden>Sites públicos das viações concorrentes, OTAs e marketplaces de passagens — capturando tarifas, grade de horários, categorias, disponibilidade de poltronas e promoções.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pt-faq-3">
+                  <span>De quanto em quanto tempo os dados são atualizados?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="pt-faq-3" class="faq-panel" hidden>Ajustamos a frequência conforme a prioridade de cada linha e a antecedência da viagem — por exemplo, uma vez ao dia em D-30/D-14 e várias vezes ao dia de D-3 até D-0.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pt-faq-4">
+                  <span>Como fica a questão da LGPD?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="pt-faq-4" class="faq-panel" hidden>Coletamos exclusivamente dados públicos de mercado, com limite de requisições e respeito às plataformas. Não coletamos dados pessoais de passageiros, seguindo princípios da LGPD (Brasil) e PIPEDA (Canadá).</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pt-faq-5">
+                  <span>Qual é o investimento?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+                <div id="pt-faq-5" class="faq-panel" hidden>Não trabalhamos com preço fechado de prateleira porque cada malha é diferente: varia conforme quantidade de trechos, fontes, frequência de coleta e integrações. Solicite uma proposta sob medida.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2 class="display-lg" style="color:#fff;">Veja suas linhas principais em uma demonstração</h2>
+          <p class="lead">Envie alguns trechos prioritários e mostramos como ficam as tarifas, os alertas e os formatos de entrega para a sua equipe.</p>
+        </div>
+        <div class="btn-row">
+          <a href="contato.html" class="btn btn-primary">Agendar demonstração</a>
+          <a href="piloto.html" class="btn btn-secondary-dark">Solicitar proposta</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-link"><img src="../assets/img/logo-mark.svg" alt="" class="brand-mark" width="26" height="26" /><span>AuroraScrape</span></a>
+          <p>Camada independente de inteligência de mercado para viações rodoviárias no Brasil e no Canadá. Somente dados públicos de mercado.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Soluções</h4>
+          <ul>
+            <li><a href="solucoes.html">Todas as Soluções</a></li>
+            <li><a href="monitoramento-precos-concorrencia.html">Monitoramento de Preços</a></li>
+            <li><a href="inteligencia-mercado-alertas.html">Inteligência e Alertas</a></li>
+            <li><a href="pipelines-dados-api.html">Pipelines e API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="brasil.html">Brasil</a></li>
+            <li><a href="piloto.html">Piloto de 30 dias</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contato e Idioma</h4>
+          <ul>
+            <li><a href="contato.html">Agendar demonstração</a></li>
+            <li><a href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp (Brasil)</a></li>
+            <li><a href="../en/index.html" hreflang="en">English version (Canada)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AuroraScrape. Todos os direitos reservados.</span>
+        <div class="footer-legal">
+          <a href="privacidade.html">Privacidade</a>
+          <a href="termos.html">Termos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
